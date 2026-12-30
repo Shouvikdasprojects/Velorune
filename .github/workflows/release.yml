@@ -78,11 +78,30 @@ jobs:
         if: steps.version.outputs.skip != 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.OPENTUNE_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.OPENTUNE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.OPENTUNE_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.OPENTUNE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_BASE64" || { echo '::error::Official release signing key is required.'; exit 1; }
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/release.in"
+          store_pass="$(printf '%s' "$STORE_PASS" | tr -d '\r\n')"
+          key_alias="$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n')"
+          key_pass="$(printf '%s' "$KEY_PASS" | tr -d '\r\n')"
+          if keytool -list -keystore "$RUNNER_TEMP/release.in" -storepass "$store_pass" -alias "$key_alias" >/dev/null 2>&1; then
+            cp "$RUNNER_TEMP/release.in" "$RUNNER_TEMP/release.keystore"
+          else
+            echo "::notice::Converting OpenSSL PKCS12 keystore to JDK-native PKCS12..."
+            openssl pkcs12 -in "$RUNNER_TEMP/release.in" -passin "pass:$store_pass" -nodes -out "$RUNNER_TEMP/bundle.pem"
+            openssl pkcs12 -export -in "$RUNNER_TEMP/bundle.pem" -out "$RUNNER_TEMP/release.keystore" -name "$key_alias" -passout "pass:$store_pass" -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1
+            rm -f "$RUNNER_TEMP/bundle.pem"
+            keytool -list -keystore "$RUNNER_TEMP/release.keystore" -storepass "$store_pass" -alias "$key_alias" >/dev/null
+          fi
+          rm -f "$RUNNER_TEMP/release.in"
           echo "OPENTUNE_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          echo "OPENTUNE_KEYSTORE_PASSWORD=$store_pass" >> "$GITHUB_ENV"
+          echo "OPENTUNE_KEY_ALIAS=$key_alias" >> "$GITHUB_ENV"
+          echo "OPENTUNE_KEY_PASSWORD=$key_pass" >> "$GITHUB_ENV"
 
       - name: Build
         if: steps.version.outputs.skip != 'true'
