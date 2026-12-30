@@ -21,11 +21,11 @@ def prepare(commit, output):
             raise ValueError(f'{name} must contain 1–{maximum} characters')
     output.mkdir(parents=True, exist_ok=True)
     shutil.copytree(metadata, output / 'fastlane/metadata/android', dirs_exist_ok=True)
-    template = (ROOT / 'distribution/fdroid/com.opentune.yml.in').read_text()
+    template = (ROOT / 'distribution/fdroid/com.velorune.app.yml.in').read_text()
     for key, value in {'VERSION': version, 'VERSION_CODE': str(code), 'COMMIT': commit}.items():
         template = template.replace('@' + key + '@', value)
     (output / 'fdroid').mkdir(exist_ok=True)
-    (output / 'fdroid/com.opentune.yml').write_text(template)
+    (output / 'fdroid/com.velorune.app.yml').write_text(template)
     (output / 'release.json').write_text(json.dumps({
         'name': 'Velorune', 'packageName': 'com.velorune.app', 'versionName': version,
         'versionCode': code, 'sourceCommit': commit,

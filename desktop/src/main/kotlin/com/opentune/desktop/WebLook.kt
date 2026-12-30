@@ -24,7 +24,7 @@ import dev.chrisbanes.haze.hazeEffect
 
 /*
  * The web player's colours for the window's chrome, from its stylesheets
- * (web/app/src/styles/tokens.css and opentune.css), worked out from this
+ * (web/app/src/styles/tokens.css and velorune.css), worked out from this
  * theme's own ink so they follow light and dark as the web's do.
  */
 
@@ -44,7 +44,7 @@ internal fun quinaryFill(): Color = Ink.hover
 internal fun quaternaryFill(): Color = Ink.controlHover
 
 /**
- * The web's key colour, made from the theme's accent as opentune.css makes it:
+ * The web's key colour, made from the theme's accent as velorune.css makes it:
  * pale on dark, deep on light, so it reads on the glass either way.
  */
 @Composable

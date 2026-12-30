@@ -57,11 +57,11 @@ import com.opentune.data.settings.AppSettings
 import kotlinx.coroutines.delay
 
 /**
- * The web player's measurements (web/app/src/styles: tokens.css, with opentune.css's overrides,
+ * The web player's measurements (web/app/src/styles: tokens.css, with velorune.css's overrides,
  * which come later in the same layer and so win), so the desktop's pages read as the web's do.
  */
 internal object Web {
-    // Artwork and rows: opentune.css's radii, not tokens.css's smaller Apple ones.
+    // Artwork and rows: velorune.css's radii, not tokens.css's smaller Apple ones.
     val ArtSmall = 8.dp
     val ArtMedium = 10.dp
     val ArtLarge = 14.dp
@@ -85,7 +85,7 @@ internal object Web {
     @Suppress("UNUSED_PARAMETER")
     fun gutter(pageWidth: Dp): Dp = PageGutter
 
-    /** A page title's size, clamp(30px, 4vw, 44px) (opentune.css's --header-emphasized). */
+    /** A page title's size, clamp(30px, 4vw, 44px) (velorune.css's --header-emphasized). */
     fun headerSize(pageWidth: Dp): Float = ((pageWidth + Sidebar).value * 0.04f).coerceIn(30f, 44f)
 }
 

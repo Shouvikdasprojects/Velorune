@@ -79,7 +79,7 @@ internal object Studio {
     val Destructive = Color(0xFFFF453A)
 }
 
-/** [base] leaning [amount] of the way toward [seed], as opentune.css's color-mix does. */
+/** [base] leaning [amount] of the way toward [seed], as velorune.css's color-mix does. */
 private fun lean(base: Long, seed: Color, amount: Float): Color = androidx.compose.ui.graphics.lerp(Color(base), seed, amount)
 
 /**
@@ -180,8 +180,8 @@ private fun rememberType(settings: com.opentune.data.settings.ThemeSettings): Ty
     val family = when (settings.font) {
         AppFont.SERIF -> FontFamily.Serif
         AppFont.MONO -> FontFamily.Monospace
-        // NepTune's own typeface, the default here (the default choice, SYSTEM, and OUTFIT alike):
-        // the system's sans (DejaVu on Linux, Segoe on Windows) looked unlike the rest of NepTune.
+        // Velorune's own typeface, the default here (the default choice, SYSTEM, and OUTFIT alike):
+        // the system's sans (DejaVu on Linux, Segoe on Windows) looked unlike the rest of Velorune.
         else -> Outfit
     }
     // The weight floor a little lighter than the phone's for Medium: Outfit at 500 reads heavy at a desktop's sizes.
