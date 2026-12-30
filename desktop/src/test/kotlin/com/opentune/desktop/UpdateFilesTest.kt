@@ -69,7 +69,7 @@ class UpdateFilesTest {
         val all = UpdateFiles.expectedAssets(tag)
         val pick = UpdateFiles.pick(tag, all, debian)!!
         assertEquals("NepTune-Classic-v1.2.0-linux-amd64.deb", pick.file.name)
-        assertEquals("https://github.com/justshivv/Opentune/releases/download/v1.2.0/NepTune-Classic-v1.2.0-linux-amd64.deb", pick.file.url)
+        assertEquals("https://github.com/Shouvikdasprojects/Velorune/releases/download/v1.2.0/NepTune-Classic-v1.2.0-linux-amd64.deb", pick.file.url)
         assertEquals("NepTune-Classic-v1.2.0-desktop-SHA256SUMS.txt", pick.sums?.name)
         assertEquals("NepTune-Classic-v1.2.0-desktop-SHA256SUMS.txt.sig", pick.sig?.name)
 

@@ -1,4 +1,4 @@
-﻿# Builds Velorune for desktop (web/desktop: the web player in an Electron window) for Windows,
+# Builds Velorune for desktop (web/desktop: the web player in an Electron window) for Windows,
 # macOS and Linux, and keeps the installers as workflow artifacts. Run by hand with a tag, it
 # builds that tag as the app's version (versionName in app/build.gradle.kts) and attaches the
 # installers to its GitHub release, beside the Compose app's (desktop-release.yml).
@@ -41,16 +41,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       # The installers carry the app's version, whatever package.json says.
       - name: Version
         shell: bash
         run: |
-          v="$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          v="$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -n 1 | tr -d '\r')"
           node -e "const f='web/desktop/package.json',p=JSON.parse(require('fs').readFileSync(f,'utf8'));p.version=process.argv[1];require('fs').writeFileSync(f,JSON.stringify(p,null,2)+'\n')" "$v"
           echo "Building Velorune $v"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
       - uses: pnpm/action-setup@v4
         with:
           package_json_file: web/package.json
