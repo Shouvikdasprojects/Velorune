@@ -76,12 +76,11 @@ class SourcesTest {
     }
 
     @Test fun theRetiredMonochromeSourcesAreDroppedAndOthersStay() {
-        assertTrue(Addons.retired("https://addon-opentune.rethinknow.in/monochrome/manifest.json"))
-        assertTrue(Addons.retired("https://addon-opentune.rethinknow.in/manifest.json"))
-        assertTrue(Addons.retired("https://opentune-lossless-addon.create-a-new-site-with-sites.workers.dev/monochrome/manifest.json"))
-        assertFalse(Addons.retired("https://addon-opentune.rethinknow.in/archive/manifest.json"))
+        assertTrue(Addons.retired("https://velorune-lossless-addon.workers.dev/monochrome/manifest.json"))
+        assertTrue(Addons.retired("https://velorune-lossless-addon.workers.dev/manifest.json"))
+        assertFalse(Addons.retired("https://velorune-lossless-addon.workers.dev/archive/manifest.json"))
         assertFalse(Addons.retired("https://other.example/monochrome/manifest.json"))
-        val saved = Addons.Source("admin:mono", "Monochrome", "https://addon-opentune.rethinknow.in/monochrome/manifest.json", admin = true)
+        val saved = Addons.Source("admin:mono", "Monochrome", "https://velorune-lossless-addon.workers.dev/monochrome/manifest.json", admin = true)
         val mine = Addons.Source("mine", "Mine", "https://mine.example/manifest.json")
         val published = listOf(Addons.Published("mono", "Monochrome", saved.url, true))
         assertEquals(listOf("mine"), Addons.merge(listOf(saved, mine), published).map { it.id })
@@ -105,8 +104,8 @@ class SourcesTest {
     }
 
     @Test fun onlyTheOfficialServersSearchesAreSigned() {
-        assertTrue(AddonPairing.protects("https://addon-opentune.rethinknow.in/netease/search?q=a"))
-        assertFalse(AddonPairing.protects("https://addon-opentune.rethinknow.in/netease/manifest.json"))
+        assertTrue(AddonPairing.protects("https://velorune-lossless-addon.workers.dev/netease/search?q=a"))
+        assertFalse(AddonPairing.protects("https://velorune-lossless-addon.workers.dev/netease/manifest.json"))
         assertFalse(AddonPairing.protects("https://other.example/netease/search?q=a"))
         assertEquals(emptyMap<String, String>(), AddonPairing.headersFor("https://other.example/search?q=a"))
     }
