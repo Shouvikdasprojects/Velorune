@@ -82,7 +82,7 @@ function renderSources() {
     card.append(actions); $('sources').append(card);
   });
 }
-const REQUIRED = ['github', 'discord', 'web', 'tv'];
+const REQUIRED = ['github', 'web', 'tv'];
 const LINK_LABELS = {
   github: 'GitHub', discord: 'Discord', web: 'Web player', tv: 'TV information', website: 'Website', privacy: 'Privacy policy',
   donate: 'Donate (Ko-fi, Buy Me a Coffee, PayPal, GitHub Sponsors, Liberapay, Patreon, Open Collective)',
