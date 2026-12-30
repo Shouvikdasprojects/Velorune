@@ -162,7 +162,7 @@ internal val SETTINGS_CATEGORIES = listOf(
         "about", "About", "Source code, community, help and privacy", AppIcons.Info,
         listOf(
             "Developers" to listOf("Shouvikdasprojects"),
-            "Community" to listOf("Velorune community", "Contributors", "Source code", "Open-source notices", "Star on GitHub", "Support Velorune"),
+            "Community" to listOf("Velorune community", "Contributors", "Source code", "Open-source notices", "Star on GitHub"),
             "Help" to listOf("Show the welcome again", "Export diagnostics"),
             "Privacy" to listOf("Count this phone in usage numbers"),
         ),
