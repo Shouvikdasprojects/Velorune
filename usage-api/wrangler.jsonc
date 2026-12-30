@@ -12,7 +12,7 @@
   "d1_databases": [{
     "binding": "DB",
     "database_name": "velorune-usage",
-    "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    "database_id": "34347cff-234c-4473-bab0-d6ee450f5eb1"
   }]
 }
 
