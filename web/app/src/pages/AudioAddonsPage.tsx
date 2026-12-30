@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { SiYoutubemusic } from 'react-icons/si';
 import { PageHeader } from '@/components/PageHeader';

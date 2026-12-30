@@ -1,4 +1,4 @@
-﻿export const OFFICIAL_ADDON = 'https://addon-opentune.rethinknow.in';
+export const OFFICIAL_ADDON = 'https://addon-opentune.rethinknow.in';
 export const AERTUNE_ADDON = 'https://aertune.aerluc.workers.dev';
 /** Sources whose protected calls are signed with an app-approved browser key. */
 const VERIFIED_ORIGINS = [OFFICIAL_ADDON, AERTUNE_ADDON];

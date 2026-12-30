@@ -1,4 +1,4 @@
-﻿import { PRODUCTION_ORIGIN } from './lib/site';
+import { PRODUCTION_ORIGIN } from './lib/site';
 
 export { matchPatternsFor, PRODUCTION_ORIGIN } from './lib/site';
 

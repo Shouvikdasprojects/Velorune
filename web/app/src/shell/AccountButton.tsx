@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, ChevronsUpDown, LogIn, RotateCw } from 'lucide-react';
+import { ArrowUpRight, ChevronsUpDown, LogIn, RotateCw } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { Menu, MenuHeader, MenuItem, MenuSeparator } from '@/components/Menu';
 import { isDesktop } from '@/desktop/desktop';

@@ -1,4 +1,4 @@
-﻿# Private usage analytics with username and password
+# Private usage analytics with username and password
 
 Open https://shouvikdasprojects.github.io/Velorune/usage/ to sign in. Login, analytics and sign-out all stay at this URL.
 Google sign-in and Cloudflare Access are no longer used. Both the dashboard and read APIs

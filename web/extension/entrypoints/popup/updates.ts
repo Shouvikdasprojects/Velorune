@@ -1,4 +1,4 @@
-﻿/** Browser-managed installs can update in place. Unpacked builds still require browser approval. */
+/** Browser-managed installs can update in place. Unpacked builds still require browser approval. */
 export function mountUpdates(parent: HTMLElement): void {
   const check = document.createElement('button');
   check.type = 'button';

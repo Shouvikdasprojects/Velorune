@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { originOfPattern, patternCovers, sortGrants } from './grants.ts';
 import { isReservedHost, lyricHeaders } from './hostPolicy.ts';

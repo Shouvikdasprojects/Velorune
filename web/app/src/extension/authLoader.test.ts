@@ -1,4 +1,4 @@
-﻿// @vitest-environment happy-dom
+// @vitest-environment happy-dom
 import { BridgeCallError, type YtAuthState } from '@opentune/shared/bridge';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { createAuthLoader, noteLastKnown, readLastKnown } from './authLoader';

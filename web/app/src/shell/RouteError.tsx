@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouteError } from 'react-router';
 import { isChunkLoadError, reloadOnce } from '@/lib/staleBuild';
 

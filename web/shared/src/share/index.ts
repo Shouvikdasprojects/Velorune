@@ -1,4 +1,4 @@
-﻿/**
+/**
  * "Sign in with your phone" for the web player's integrations (the phone's WebShare.kt).
  *
  * The extension makes a one-use P-256 key pair and keeps the private half in its own

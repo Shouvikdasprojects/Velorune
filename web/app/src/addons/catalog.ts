@@ -1,4 +1,4 @@
-﻿import { currentConfig, refreshConfig } from '@/config/remote';
+import { currentConfig, refreshConfig } from '@/config/remote';
 import { endpoint, type Addon } from '@opentune/shared/addons';
 
 /** Where the site says the owner's server is; the catalog is only ever read from one of these. */

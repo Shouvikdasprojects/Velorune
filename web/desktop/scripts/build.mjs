@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Builds the desktop app into dist/:
  *
  * - dist/renderer: the web player (web/app), built for the app:// origin the window loads.

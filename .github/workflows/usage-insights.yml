@@ -1,4 +1,4 @@
-﻿name: Usage API query report
+name: Usage API query report
 # Read-only: lists the usage database's queries by rows read over the last days, from
 # Cloudflare's analytics, and the activity tables' highest rowid (two rows read).
 on:

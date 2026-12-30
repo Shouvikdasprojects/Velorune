@@ -1,4 +1,4 @@
-﻿import { create } from 'zustand';
+import { create } from 'zustand';
 
 /**
  * The web counterpart of the app's TrackLog: every step of resolving and

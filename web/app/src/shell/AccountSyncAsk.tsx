@@ -1,4 +1,4 @@
-﻿import { createPortal } from 'react-dom';
+import { createPortal } from 'react-dom';
 import { setAccountSync, useConnect } from '@/connect/connect';
 import { useSignedIn } from '@/data/music/queries';
 

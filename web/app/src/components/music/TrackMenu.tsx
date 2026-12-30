@@ -1,4 +1,4 @@
-﻿import {
+import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,

@@ -1,4 +1,4 @@
-﻿import { schnorr, secp256k1 } from '@noble/curves/secp256k1.js';
+import { schnorr, secp256k1 } from '@noble/curves/secp256k1.js';
 
 /*
  * The Android app's room crypto (RoomCode.kt, Schnorr.kt), byte for byte, so

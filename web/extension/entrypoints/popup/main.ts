@@ -1,4 +1,4 @@
-﻿import './style.css';
+import './style.css';
 import { mountUpdates } from './updates';
 import {
   BRIDGE_CHANNEL,

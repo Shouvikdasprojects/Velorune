@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Telegram as Velorune reads it: the same model as the phone app's
  * (core/src/main/java/com/opentune/data/telegram/TelegramClient.kt), in TypeScript. Pure types.
  */

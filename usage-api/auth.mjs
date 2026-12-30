@@ -1,4 +1,4 @@
-﻿const COOKIE = '__Host-opentune_session';
+const COOKIE = '__Host-opentune_session';
 const HOURS = 8 * 60 * 60;
 const encoder = new TextEncoder();
 export const privateHeaders = {

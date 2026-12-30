@@ -1,4 +1,4 @@
-﻿import type { Session } from 'electron';
+import type { Session } from 'electron';
 import { APP_ORIGIN } from './serve.ts';
 
 /**

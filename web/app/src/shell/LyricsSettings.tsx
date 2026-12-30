@@ -1,4 +1,4 @@
-﻿import { ArrowDown, ArrowUp, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { isDesktop } from '@/desktop/desktop';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';

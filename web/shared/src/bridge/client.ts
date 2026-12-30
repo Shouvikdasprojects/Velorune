@@ -1,4 +1,4 @@
-﻿import {
+import {
   BRIDGE_CHANNEL,
   BRIDGE_PROTOCOL,
   EVENTS_PORT,

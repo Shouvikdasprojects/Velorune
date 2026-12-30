@@ -1,4 +1,4 @@
-﻿import { LogoMark } from '@/components/icons/LogoMark';
+import { LogoMark } from '@/components/icons/LogoMark';
 import { useExtension } from '@/extension/useExtension';
 import { useDesktopSignOut, useYtAuth } from '@/extension/useYtAuth';
 import { openPhoneSignIn } from './PhoneSignIn';

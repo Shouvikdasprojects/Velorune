@@ -1,4 +1,4 @@
-﻿import { Shuffle } from 'lucide-react';
+import { Shuffle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { PageHeader } from '@/components/PageHeader';

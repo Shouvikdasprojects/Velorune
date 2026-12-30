@@ -1,4 +1,4 @@
-﻿import { aesKey, gcmOpen, gcmSeal, toHex } from '@/together/crypto';
+import { aesKey, gcmOpen, gcmSeal, toHex } from '@/together/crypto';
 
 const enc = new TextEncoder();
 export const WEB_PLAYER = 'https://shouvikdasprojects.github.io/Velorune/player/';

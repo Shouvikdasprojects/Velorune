@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // The invite stays in the fragment: it is never sent to the website server.
 const code = new URLSearchParams(location.hash.slice(1)).get('code') || '';
 if (/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{12}$/.test(code)) {

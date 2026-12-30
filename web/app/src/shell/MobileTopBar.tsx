@@ -1,4 +1,4 @@
-﻿import { Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { PrefetchLink } from '@/components/PrefetchLink';
 import { LogoMark } from '@/components/icons/LogoMark';
 import { useUi } from '@/state/ui';

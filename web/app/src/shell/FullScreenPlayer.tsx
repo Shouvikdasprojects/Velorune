@@ -1,4 +1,4 @@
-﻿import { Maximize, MonitorSmartphone, Minimize, X } from 'lucide-react';
+import { Maximize, MonitorSmartphone, Minimize, X } from 'lucide-react';
 import { useControlling } from '@/connect/connect';
 import { meant } from '@/connect/session';
 import { DevicesPanel } from '@/connect/DevicesPanel';

@@ -1,4 +1,4 @@
-﻿name: Usage API
+name: Usage API
 on:
   push:
     branches: [main]

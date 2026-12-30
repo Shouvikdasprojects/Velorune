@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Fragment stays on the device; no analytics, storage, network fetch or third-party scripts.
 const payload = location.hash.slice(1);
 // The code's hints (what else the device takes, its other addresses) ride in the query; only

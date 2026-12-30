@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 (() => {
   const input = new URLSearchParams(location.search);
   // Clear the one-time code from browser history before any further navigation.

@@ -1,4 +1,4 @@
-﻿/** A signed data document, never a script or a replacement for device verification. */
+/** A signed data document, never a script or a replacement for device verification. */
 export const sectionIds = ['speed-dial', 'quick-picks', 'mixes', 'spotify-mixes', 'featured-playlists', 'recommendations'] as const;
 export type SectionId = typeof sectionIds[number];
 export type ConfigData = {

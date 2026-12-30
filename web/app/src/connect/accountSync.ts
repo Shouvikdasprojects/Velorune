@@ -1,4 +1,4 @@
-﻿import { createPlaylist } from '@/data/music/api';
+import { createPlaylist } from '@/data/music/api';
 import { CONNECT_PLAYLIST_TITLE, isConnectPlaylistTitle } from '@/data/music/library';
 import { getSignedInnertube } from '@/playback/youtube/innertube';
 import { ConnectGroup } from './group';

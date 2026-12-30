@@ -1,4 +1,4 @@
-﻿// A browser requesting an APK is not proof of a completed download or installation.
+// A browser requesting an APK is not proof of a completed download or installation.
 // Tracking never delays or blocks the APK link. Direct GitHub downloads remain untracked.
 (() => {
   let api=null;

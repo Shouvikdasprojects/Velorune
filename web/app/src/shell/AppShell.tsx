@@ -1,4 +1,4 @@
-﻿import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { isDesktop, onDesktopCommand } from '@/desktop/desktop';
 import { PhoneSignInDialog } from '@/desktop/PhoneSignIn';
 import { usePlayer } from '@/state/player';

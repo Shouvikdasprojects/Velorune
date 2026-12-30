@@ -1,4 +1,4 @@
-﻿// The home page's live parts: the hero's player, the header, the latest release and its downloads,
+// The home page's live parts: the hero's player, the header, the latest release and its downloads,
 // the star count and the iPhone build. Everything here enhances a page that already
 // reads fine without it; reveals are CSS-only (site.css).
 (() => {

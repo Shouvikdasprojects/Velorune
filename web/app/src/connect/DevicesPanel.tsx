@@ -1,4 +1,4 @@
-﻿import { AudioLines, Plus } from 'lucide-react';
+import { AudioLines, Plus } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { useUi } from '@/state/ui';
 import { DeviceIcon, doing } from './parts';

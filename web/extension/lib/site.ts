@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Where the web player lives, and how a sender's URL is matched against it.
  * Pure: shared by the manifest (wxt.config.ts, through site.config.ts), the
  * background's sender check and the popup's tab lookup, so all three agree.

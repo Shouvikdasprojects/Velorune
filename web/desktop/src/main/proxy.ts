@@ -1,4 +1,4 @@
-﻿import { fetch as undiciFetch, ProxyAgent, type Dispatcher } from 'undici';
+import { fetch as undiciFetch, ProxyAgent, type Dispatcher } from 'undici';
 
 /**
  * Requests made by the main process (YouTube sign-in, add-ons, lyrics, Spotify, Last.fm) go

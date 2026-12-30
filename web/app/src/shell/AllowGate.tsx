@@ -1,4 +1,4 @@
-﻿import { Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { allowSources, checkAccess, syncPublished, useAddons } from '@/addons/client';

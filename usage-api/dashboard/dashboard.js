@@ -1,4 +1,4 @@
-﻿import { apiBase, request, start, publishSources } from './session.mjs';
+import { apiBase, request, start, publishSources } from './session.mjs';
 import { isoDay, presetRange, rangeError, dailyRows, legacyAnalytics } from './model.mjs';
 const $ = id => document.getElementById(id);
 const fmt = value => Number.isFinite(value) ? value.toLocaleString('en-US', { maximumFractionDigits: 1 }) : '—';

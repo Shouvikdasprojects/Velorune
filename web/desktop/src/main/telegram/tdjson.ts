@@ -1,4 +1,4 @@
-﻿import {
+import {
   TgError,
   type TgAuth,
   type TgChatKind,

@@ -1,4 +1,4 @@
-﻿import { create } from 'zustand';
+import { create } from 'zustand';
 import { toast } from '@/components/toastStore';
 import type { Track } from '@/data/music/types';
 import { getAudio, loadingTrack, partyPlayer, refreshMediaSession, setConnectHooks, usePlayer, type RemoteMedia } from '@/state/player';

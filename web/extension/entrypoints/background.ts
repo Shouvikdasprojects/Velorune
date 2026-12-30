@@ -1,4 +1,4 @@
-﻿import { addonFetch, requestAddonPermission } from '../lib/addons';
+import { addonFetch, requestAddonPermission } from '../lib/addons';
 import {
   BRIDGE_PROTOCOL,
   errorResponse,

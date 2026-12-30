@@ -1,4 +1,4 @@
-﻿import { AudioLines, Check, Copy } from 'lucide-react';
+import { AudioLines, Check, Copy } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { renderSVG } from 'uqr';

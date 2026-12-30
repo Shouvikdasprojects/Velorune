@@ -1,4 +1,4 @@
-﻿import { Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { liquidGlassSupported } from '@/lib/liquidGlass';
 import { ACCENTS, PLAYER_STYLES, useAppearance } from '@/state/appearance';
 import { Toggle } from './IntegrationSettings';

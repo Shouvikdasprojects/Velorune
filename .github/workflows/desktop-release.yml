@@ -1,4 +1,4 @@
-﻿# Builds the desktop app for Windows, macOS and Linux and attaches the installers to a GitHub
+# Builds the desktop app for Windows, macOS and Linux and attaches the installers to a GitHub
 # release, next to the Android APKs. It follows each successful Release on main (that workflow
 # publishes the release, and a release it makes sends no release event of its own), and can be run
 # by hand for a release that's already out: Actions > Desktop release > Run workflow, with its tag.

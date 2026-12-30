@@ -1,4 +1,4 @@
-﻿import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { toHex } from '@/together/crypto';
 import type { NostrEvent } from '@/together/nostr';
 import type { TransportFactory } from '@/together/session';

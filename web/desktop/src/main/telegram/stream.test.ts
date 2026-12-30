@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { InUse } from './cache.ts';
 import type { TelegramFileReader, TelegramFiles } from './files.ts';

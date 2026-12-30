@@ -1,4 +1,4 @@
-﻿import { open, readFile } from 'node:fs/promises';
+import { open, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { InUse } from './cache.ts';
 import { TelegramFiles, TelegramFileReader, NotFound } from './files.ts';

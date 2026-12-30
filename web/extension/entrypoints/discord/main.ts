@@ -1,4 +1,4 @@
-﻿import '../popup/style.css';
+import '../popup/style.css';
 import '../grant/style.css';
 import { connectFromTab, DISCORD_ORIGINS } from '../../lib/discord';
 

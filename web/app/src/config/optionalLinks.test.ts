@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { defaults, validateData } from './protocol';
 
 describe('optional links from the dashboard', () => {

@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { renderSVG } from 'uqr';
 import { useExtension } from '@/extension/useExtension';
 import { startPhoneSignIn, type PhoneSignInState } from '@/extension/phoneSignIn';

@@ -1,4 +1,4 @@
-﻿import { schnorr } from '@noble/curves/secp256k1.js';
+import { schnorr } from '@noble/curves/secp256k1.js';
 import { describe, expect, it } from 'vitest';
 import { fromHex, newPrivateKey, publicKeyOf, RoomCode, RoomKey, sha256, sharedSecret, toHex } from './crypto';
 import { signedEvent, type NostrEvent } from './nostr';

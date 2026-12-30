@@ -1,4 +1,4 @@
-﻿import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { TelegramCacheSettings, TelegramChat, TelegramInfo, TelegramLibrary, TelegramSyncOutcome, TelegramSyncProgress } from '@opentune/shared/bridge';
 import { InUse, MB, TelegramCache } from './cache.ts';

@@ -1,4 +1,4 @@
-﻿import { Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { Toggle } from '@/pages/IntegrationSettings';
 import { settingsUi } from '@/pages/settingsStyles';
 import { megabytes, updateText, useDesktopUpdate, useDesktopUpdateAction } from './updates';

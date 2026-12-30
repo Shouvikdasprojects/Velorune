@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The optional host access the user has granted, sorted for the popup:
  * lyric providers and audio add-on hosts. Pure, so it runs under
  * `node --test`.

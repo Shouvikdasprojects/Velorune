@@ -1,4 +1,4 @@
-﻿# Velorune for desktop (Electron)
+# Velorune for desktop (Electron)
 
 The web player (`web/app`) in its own window, for Windows, macOS and Linux. The Electron
 main process does the work the browser extension does for the web player, over the same

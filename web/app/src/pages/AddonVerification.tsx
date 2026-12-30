@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { disconnectVerification, pollPairing, startPairing, verifiedAddonName, verifiedUntil, type Pairing } from '@/addons/verification';
 
 export function AddonVerification({ origin }: { origin: string }) {

@@ -1,4 +1,4 @@
-﻿// Read-only checks: never send synthetic activity reports or print credentials.
+// Read-only checks: never send synthetic activity reports or print credentials.
 import assert from 'node:assert/strict';
 const base='https://opentune-usage.create-a-new-site-with-sites.workers.dev';
 const read=(path,options={})=>fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(20000),...options});

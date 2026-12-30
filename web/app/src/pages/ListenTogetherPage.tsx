@@ -1,4 +1,4 @@
-﻿import { Check, Copy, Crown, LogOut, Send, UserMinus, Users } from 'lucide-react';
+import { Check, Copy, Crown, LogOut, Send, UserMinus, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { PageHeader } from '@/components/PageHeader';

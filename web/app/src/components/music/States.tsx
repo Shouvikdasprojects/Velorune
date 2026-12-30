@@ -1,4 +1,4 @@
-﻿import { PrefetchLink } from '@/components/PrefetchLink';
+import { PrefetchLink } from '@/components/PrefetchLink';
 import { config } from '@/config';
 import { isMobileBrowser } from '@/lib/platform';
 

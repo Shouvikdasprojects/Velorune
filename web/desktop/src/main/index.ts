@@ -1,4 +1,4 @@
-﻿import { spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { chmod, copyFile, rename, rm } from 'node:fs/promises';
 import { release, type as osType } from 'node:os';
 import { dirname, join } from 'node:path';

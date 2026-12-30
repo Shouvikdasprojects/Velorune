@@ -1,4 +1,4 @@
-﻿import { useRemoteConfig } from '@/config/remote';
+import { useRemoteConfig } from '@/config/remote';
 import { syncPublished } from '@/addons/client';
 import { Clock, RefreshCw, Sparkles, ListMusic, X } from 'lucide-react';
 import { PrefetchLink } from '@/components/PrefetchLink';

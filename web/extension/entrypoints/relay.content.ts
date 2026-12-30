@@ -1,4 +1,4 @@
-﻿import {
+import {
   BRIDGE_CHANNEL,
   errorResponse,
   EVENTS_PORT,

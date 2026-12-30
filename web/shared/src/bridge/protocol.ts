@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The page ↔ extension contract (build prompt §4.2).
  *
  * Every call is a typed request/response pair inside a versioned envelope.

@@ -1,4 +1,4 @@
-﻿// The opening's dive, ported from the web player's opening.ts and
+// The opening's dive, ported from the web player's opening.ts and
 // openingDraw.ts (themselves a port of the app's OpeningReveal.kt):
 // after the settle and glint (assets/splash.css), the page dives into
 // the mark. It becomes a window onto the site, outlined in white,

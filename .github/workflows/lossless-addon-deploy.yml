@@ -1,4 +1,4 @@
-﻿name: Deploy lossless add-on
+name: Deploy lossless add-on
 on:
   push:
     branches: [main, feat/first-party-lossless-addon]
