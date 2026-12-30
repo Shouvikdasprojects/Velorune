@@ -45,7 +45,9 @@ class UpdateCheckTest {
         assertEquals("0.5.0", Updater.versionOf("OpenTune-v0.5.0-arm64-v8a.apk"))
         assertEquals("0.4.10", Updater.versionOf("OpenTune-v0.4.10-universal.apk"))
         assertEquals("1.2", Updater.versionOf("OpenTune-v1.2-x86_64.apk"))
+        assertEquals("1.0.0", Updater.versionOf("Velorune-v1.0.0-arm64-v8a.apk"))
         assertEquals("1.2.0", Updater.versionOf("NepTune-v1.2.0-arm64-v8a.apk"))
+        assertNull(Updater.versionOf("Velorune-TV-v1.0.0.apk"))
         assertNull(Updater.versionOf("NepTune-TV-v1.2.0.apk"))
         assertNull(Updater.versionOf("OpenTune-v0.5.0-arm64-v8a.apk.part"))
         assertNull(Updater.versionOf("notes.txt"))
@@ -62,14 +64,14 @@ class UpdateCheckTest {
     }
 
     @Test fun readsTheLatestReleaseFromWhereTheReleasesPageLeads() {
-        val r = UpdateCheck.fromPage("https://github.com/justshivv/Opentune/releases/tag/v1.2.0", listOf("arm64-v8a", "armeabi-v7a"))!!
-        assertEquals("1.2.0", r.version)
-        assertEquals("NepTune-v1.2.0-arm64-v8a.apk", r.apk?.name)
-        assertEquals("https://github.com/justshivv/Opentune/releases/download/v1.2.0/NepTune-v1.2.0-arm64-v8a.apk", r.apk?.url)
-        assertEquals("https://github.com/justshivv/Opentune/releases/download/v1.2.0/SHA256SUMS.txt", r.sums?.url)
+        val r = UpdateCheck.fromPage("https://github.com/Shouvikdasprojects/Velorune/releases/tag/v1.0.0", listOf("arm64-v8a", "armeabi-v7a"))!!
+        assertEquals("1.0.0", r.version)
+        assertEquals("Velorune-v1.0.0-arm64-v8a.apk", r.apk?.name)
+        assertEquals("https://github.com/Shouvikdasprojects/Velorune/releases/download/v1.0.0/Velorune-v1.0.0-arm64-v8a.apk", r.apk?.url)
+        assertEquals("https://github.com/Shouvikdasprojects/Velorune/releases/download/v1.0.0/SHA256SUMS.txt", r.sums?.url)
         // A processor releases have no APK of their own for gets the universal one.
-        assertEquals("NepTune-v1.2.0-universal.apk", UpdateCheck.fromPage("https://github.com/justshivv/Opentune/releases/tag/v1.2.0", listOf("riscv64"))!!.apk?.name)
+        assertEquals("Velorune-v1.0.0-universal.apk", UpdateCheck.fromPage("https://github.com/Shouvikdasprojects/Velorune/releases/tag/v1.0.0", listOf("riscv64"))!!.apk?.name)
         // No release yet: the page stays on the release list.
-        assertNull(UpdateCheck.fromPage("https://github.com/justshivv/Opentune/releases", listOf("arm64-v8a")))
+        assertNull(UpdateCheck.fromPage("https://github.com/Shouvikdasprojects/Velorune/releases", listOf("arm64-v8a")))
     }
 }
