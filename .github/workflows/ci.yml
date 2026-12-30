@@ -255,22 +255,22 @@ jobs:
         run: |
           ./gradlew --no-daemon :desktop:createDistributable
           app=desktop/build/compose/binaries/main/app
-          if [ -d "$app/Velorune Classic.app" ]; then "$app/Velorune Classic.app/Contents/MacOS/Velorune Classic" --self-check
+          if [ -d "$app/Velorune.app" ]; then "$app/Velorune.app/Contents/MacOS/Velorune" --self-check
           # On Linux inside a session bus, so MPRIS connects for real.
-          elif command -v dbus-run-session > /dev/null; then dbus-run-session -- "$app/Velorune Classic/bin/Velorune Classic" --self-check
-          else "$app/Velorune Classic/bin/Velorune Classic" --self-check; fi
+          elif command -v dbus-run-session > /dev/null; then dbus-run-session -- "$app/Velorune/bin/Velorune" --self-check
+          else "$app/Velorune/bin/Velorune" --self-check; fi
       # One file that runs on any Linux after chmod +x, wrapped around the app image just checked.
       - name: AppImage
         if: runner.os == 'Linux'
-        run: desktop/packaging/appimage.sh "desktop/build/compose/binaries/main/app/Velorune Classic" desktop/build/compose/binaries/main/appimage/Velorune-Classic-x86_64.AppImage
-      # Unzip anywhere and run Velorune Classic.exe: the app image, zipped.
+        run: desktop/packaging/appimage.sh "desktop/build/compose/binaries/main/app/Velorune" desktop/build/compose/binaries/main/appimage/Velorune-x86_64.AppImage
+      # Unzip anywhere and run Velorune.exe: the app image, zipped.
       - name: Portable zip
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           ./gradlew --no-daemon :desktop:createDistributable
           New-Item -ItemType Directory -Force desktop/build/compose/binaries/main/portable | Out-Null
-          Compress-Archive -Path 'desktop/build/compose/binaries/main/app/Velorune Classic' -DestinationPath desktop/build/compose/binaries/main/portable/Velorune-Classic-windows-x64-portable.zip
+          Compress-Archive -Path 'desktop/build/compose/binaries/main/app/Velorune' -DestinationPath desktop/build/compose/binaries/main/portable/Velorune-windows-x64-portable.zip
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.os }}
