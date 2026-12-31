@@ -130,7 +130,7 @@ public enum TrackNameCleaner {
  */
 public enum Lrclib {
     static let base = "https://lrclib.net/api"
-    static let userAgent = "Velorune iOS (https://github.com/justshivv/Opentune)"
+    static let userAgent = "Velorune iOS (https://github.com/Shouvikdasprojects/Velorune)"
     static let toleranceS = 8.0
     static let closeS = 2.0
 

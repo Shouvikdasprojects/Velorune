@@ -12,9 +12,9 @@ import org.json.JSONObject
  * off stops being asked within a day on every phone.
  */
 object CommunityAddons {
-    private const val CONFIG = "https://justshivv.github.io/Opentune/usage-config.json"
-    /** The owner's server, and the Cloudflare Worker it took over from. */
-    private val CATALOG_HOSTS = setOf("addon-opentune.rethinknow.in", "opentune-usage.create-a-new-site-with-sites.workers.dev")
+    private const val CONFIG = "https://shouvikdasprojects.github.io/Velorune/usage-config.json"
+    /** The owner's Cloudflare Worker usage/catalog API. */
+    private val CATALOG_HOSTS = setOf("velorune-usage.velorunefunction.workers.dev", "addon-opentune.rethinknow.in")
     private val mutex = Mutex()
     private var lastCheck = 0L
     private const val EVERY_MS = 10 * 60_000L

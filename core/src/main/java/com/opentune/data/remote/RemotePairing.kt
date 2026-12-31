@@ -203,7 +203,7 @@ enum class ScannedCode {
             return when {
                 t.startsWith("opentune://pair/web", ignoreCase = true) -> WEB_SIGN_IN
                 t.startsWith("opentune://pair", ignoreCase = true) -> SIGN_IN
-                t.startsWith("https://justshivv.github.io/Opentune/pair/", ignoreCase = true) -> SIGN_IN
+                t.startsWith("https://shouvikdasprojects.github.io/Velorune/pair/", ignoreCase = true) || t.startsWith("https://justshivv.github.io/Opentune/pair/", ignoreCase = true) -> SIGN_IN
                 t.startsWith("opentune://remote", ignoreCase = true) -> REMOTE
                 t.startsWith("opentune://", ignoreCase = true) -> OTHER_NEPTUNE
                 else -> NOT_NEPTUNE
