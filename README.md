@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.png" alt="Velorune" width="128" height="128">
+  <img src="docs/banner.jpg" alt="Velorune" width="100%">
 </p>
 
 <h1 align="center">Velorune</h1>
@@ -26,6 +26,8 @@
   &nbsp;·&nbsp;
   <a href="docs/features.md">Features</a>
   &nbsp;·&nbsp;
+  <a href="docs/media/velorune-reel.mp4">Promo Reel</a>
+  &nbsp;·&nbsp;
   Discord <i>(Coming soon)</i>
 </p>
 
@@ -42,6 +44,17 @@
   </tr>
 </table>
 
+<h2 align="center">Screenshots</h2>
+
+<p align="center">
+  <img src="docs/screenshots/01-player.jpg" alt="Now Playing" width="15.5%">
+  <img src="docs/screenshots/02-lyrics.jpg" alt="Synced Lyrics" width="15.5%">
+  <img src="docs/screenshots/03-explore.jpg" alt="Explore" width="15.5%">
+  <img src="docs/screenshots/04-radio.jpg" alt="Live Radio" width="15.5%">
+  <img src="docs/screenshots/05-together.jpg" alt="Listen Together" width="15.5%">
+  <img src="docs/screenshots/06-podcasts.jpg" alt="Podcasts" width="15.5%">
+</p>
+
 ## Features
 
 | Feature | What it does |
@@ -57,7 +70,7 @@
 | **Podcasts & audiobooks** | Long listens that remember exactly where you stopped and pick up right there |
 | **Song recognition** | Hear a song you love? One tap and Velorune names it |
 | **Seven player layouts** | Full-screen artwork, vinyl, cassette, a glowing halo and more — all in smooth Liquid Glass |
-| **Your library, imported** | Import Spotify and YouTube playlists, scrobble to Last.fm and ListenBrainz, and connect your own Subsonic server |
+| **Your library, imported** | Import Spotify and YouTube playlists, scrobble for free with ListenBrainz, and connect your own Subsonic server |
 | **Phone as TV remote** | Your phone becomes the remote for Velorune on your TV |
 
 Everything else — offline downloads, local files, casting, Android Auto and more — is in the [full feature list](docs/features.md).
