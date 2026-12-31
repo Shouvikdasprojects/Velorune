@@ -63,7 +63,7 @@ test('proof binds method, path, query, body and time; bearer alone cannot authen
 test('browser is key-bound and requires explicit verified-native approval; web cannot approve', async () => {
   const { app, env } = setup(), native = await session(env), web = await session(env, 'web');
   const keys = generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
-  const start = new Request(origin + '/auth/web/start', { method: 'POST', headers: { Origin: 'https://justshivv.github.io' }, body: JSON.stringify({ key: keys.publicKey.export({ format: 'jwk' }) }) });
+  const start = new Request(origin + '/auth/web/start', { method: 'POST', headers: { Origin: 'https://shouvikdasprojects.github.io' }, body: JSON.stringify({ key: keys.publicKey.export({ format: 'jwk' }) }) });
   const pair = await (await app(start, env)).json(); assert.match(pair.id, /^[\w-]{43}$/);
   const poll = value => app(new Request(origin + '/auth/web/status', { method: 'POST', body: JSON.stringify({ id: pair.id, poll: value }) }), env);
   assert.equal((await poll(token())).status, 401);
