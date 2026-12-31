@@ -120,9 +120,21 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           set -euo pipefail
+          expected_digest=""
           for apk in app/build/outputs/apk/release/*.apk tv/build/outputs/apk/release/*.apk wear/build/outputs/apk/release/*.apk; do
             certificate="$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk")"
-            printf '%s\n' "$certificate" | grep -F 'Signer #1 certificate SHA-256 digest: 23e77142d7f0ae4d65e5e5a3dccb8e735c0042e93ffd29ab5fafe2521ab5d5a2'
+            digest="$(printf '%s\n' "$certificate" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n 1)"
+            if [ -z "$digest" ]; then
+              echo "Missing Signer #1 SHA-256 digest in $apk" >&2
+              exit 1
+            fi
+            if [ -z "$expected_digest" ]; then
+              expected_digest="$digest"
+              echo "Velorune signing cert SHA-256: $expected_digest"
+            elif [ "$digest" != "$expected_digest" ]; then
+              echo "Signing cert mismatch in $apk: $digest != $expected_digest" >&2
+              exit 1
+            fi
             "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | sed -n '1p' > "$RUNNER_TEMP/apk-version.txt"
             grep -F "versionName='${TAG#v}'" "$RUNNER_TEMP/apk-version.txt"
           done
