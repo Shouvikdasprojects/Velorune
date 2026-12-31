@@ -1,4 +1,4 @@
-import { nativeBridgeHost } from '@opentune/shared/bridge';
+import { nativeBridgeHost } from '@velorune/shared/bridge';
 
 /**
  * The Velorune desktop app (web/desktop) runs this player in its own window, with the

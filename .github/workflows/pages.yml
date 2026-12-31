@@ -59,7 +59,7 @@ jobs:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
         run: |
           pnpm install --frozen-lockfile
-          pnpm --filter @opentune/extension icons
+          pnpm --filter @velorune/extension icons
           pnpm build:site
           mkdir -p ../site/player
           cp -R app/dist/. ../site/player/

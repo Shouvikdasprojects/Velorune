@@ -1,4 +1,4 @@
-package com.opentune.i18n
+package com.velorune.i18n
 
 import android.content.Context
 import androidx.compose.runtime.getValue

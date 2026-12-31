@@ -31,7 +31,7 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
       - name: Core tests
-        working-directory: ios/OpenTuneCore
+        working-directory: ios/VeloruneCore
         run: |
           swift --version
           swift test
@@ -72,8 +72,8 @@ jobs:
         run: |
           xcodebuild -version
           xcodebuild \
-            -project OpenTune.xcodeproj \
-            -scheme OpenTune \
+            -project Velorune.xcodeproj \
+            -scheme Velorune \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
@@ -85,7 +85,7 @@ jobs:
           grep -E "error:|BUILD (SUCCEEDED|FAILED)" build.log || true
           # A failed build still leaves a partial .app behind, so the result is what counts.
           if [ "$status" -ne 0 ] || ! grep -q "BUILD SUCCEEDED" build.log; then tail -n 80 build.log; exit 1; fi
-          test -x build/Build/Products/Release-iphoneos/OpenTune.app/OpenTune
+          test -x build/Build/Products/Release-iphoneos/Velorune.app/Velorune
 
       - name: Package .ipa
         id: ipa
@@ -93,7 +93,7 @@ jobs:
         run: |
           file="Velorune-iOS-v${{ steps.version.outputs.name }}-unsigned.ipa"
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/OpenTune.app Payload/
+          cp -R build/Build/Products/Release-iphoneos/Velorune.app Payload/
           zip -qry "$file" Payload
           ls -la "$file"
           echo "file=ios/$file" >> "$GITHUB_OUTPUT"
@@ -157,8 +157,8 @@ jobs:
           echo "Simulator: $device"
           mkdir -p screens
           TEST_RUNNER_SCREENS_DIR="$PWD/screens" xcodebuild test \
-            -project OpenTune.xcodeproj \
-            -scheme OpenTune \
+            -project Velorune.xcodeproj \
+            -scheme Velorune \
             -destination "id=$device" \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \

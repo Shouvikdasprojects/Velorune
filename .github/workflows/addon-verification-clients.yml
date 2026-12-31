@@ -41,7 +41,7 @@ jobs:
           echo "OPENTUNE_KEYSTORE=$RUNNER_TEMP/verification.keystore" >> "$GITHUB_ENV"
           sed -i 's/versionName = "\([^"]*\)"/versionName = "\1-verification-preview.2"/' app/build.gradle.kts
       - name: Test public-source isolation
-        run: ./gradlew --no-daemon :core:testDebugUnitTest --tests 'com.opentune.data.addons.*'
+        run: ./gradlew --no-daemon :core:testDebugUnitTest --tests 'com.velorune.data.addons.*'
       - name: Build Android and TV client
         env:
           OPENTUNE_KEYSTORE_PASSWORD: ${{ secrets.OPENTUNE_KEYSTORE_PASSWORD }}
@@ -75,7 +75,7 @@ jobs:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       - run: pnpm typecheck && pnpm test
         working-directory: web
-      - run: pnpm --filter @opentune/extension icons && pnpm build:site
+      - run: pnpm --filter @velorune/extension icons && pnpm build:site
         working-directory: web
       - uses: actions/upload-artifact@v4
         with:

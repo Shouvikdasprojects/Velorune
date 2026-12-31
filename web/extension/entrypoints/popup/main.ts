@@ -10,7 +10,7 @@ import {
   type DiscordState,
   type SpotifyAuthState,
   type YtAuthState,
-} from '@opentune/shared/bridge';
+} from '@velorune/shared/bridge';
 import { sortGrants } from '../../lib/grants';
 import { LYRIC_ORIGINS, patternOf } from '../../lib/lyricHosts';
 import { POPUP_CHANNEL, type PlayersRequest } from '../../lib/popupMessages';
