@@ -69,7 +69,7 @@ printf '{ "type": "module", "private": true }\n' > "$APP_DIR/package.json"
 chown -R opentune:opentune "$DATA_DIR"
 
 if [ ! -f "$ENV_FILE" ]; then
-  install -m 0640 -g opentune "$HERE/opentune-addon.env" "$ENV_FILE"
+  install -m 0640 -g opentune "$HERE/velorune-addon.env" "$ENV_FILE"
   sed -i "s/^PUBLIC_HOST=.*/PUBLIC_HOST=$DOMAIN/" "$ENV_FILE"
   echo "Settings written to $ENV_FILE"
 else
