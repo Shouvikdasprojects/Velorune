@@ -821,6 +821,12 @@ internal object RangedFetch {
     const val CHUNK = 2L * 1024 * 1024
     private const val PARALLEL = 3
     private const val ATTEMPTS = 3
+    /**
+     * Less than [STALL_BYTES] in this long and the address is given up. YouTube can slow one to a
+     * trickle: bytes still come, so no timeout ends it, and the download stood still for good.
+     */
+    private const val STALL_SECONDS = 60
+    private const val STALL_BYTES = 64 * 1024L
 
     suspend fun fetch(
         client: OkHttpClient,
@@ -829,6 +835,7 @@ internal object RangedFetch {
         part: File,
         parallel: Int = PARALLEL,
         maxBytes: Long = Long.MAX_VALUE,
+        stallSeconds: Int = STALL_SECONDS,
         onProgress: (Float) -> Unit,
     ) = withContext(Dispatchers.IO) {
         // Ranges land out of order, so a partial file isn't a prefix to resume from.
@@ -840,17 +847,31 @@ internal object RangedFetch {
         require(total in 1..maxBytes) { "Audio file exceeds the download size limit." }
         val done = AtomicLong(0)
         val reported = AtomicLong(0)
+        val received = AtomicLong(0)
         RandomAccessFile(part, "rw").use { file ->
             file.setLength(total)
             val starts = (0 until total step CHUNK).toList()
             val next = AtomicInteger(0)
             coroutineScope {
-                repeat(minOf(parallel, starts.size)) {
+                val watch = launch {
+                    var mark = 0L
+                    var quiet = 0
+                    while (quiet < stallSeconds) {
+                        delay(1_000)
+                        val now = received.get()
+                        if (now - mark >= STALL_BYTES) { mark = now; quiet = 0 }
+                        else quiet++
+                    }
+                    com.velorune.data.DebugLog.w("DownloadWorker", "Nothing much came for $stallSeconds s, at ${done.get() / 1024} of ${total / 1024} kB; asking for a new address")
+                    throw IOException("The download stood still")
+                }
+                val workers = List(minOf(parallel, starts.size)) {
                     launch {
                         while (true) {
                             val start = starts.getOrNull(next.getAndIncrement()) ?: break
                             val end = minOf(start + CHUNK, total) - 1
                             fetchRange(client, url, headers, start, end, total, file) { n ->
+                                if (n > 0) received.addAndGet(n)
                                 val now = done.addAndGet(n)
                                 val last = reported.get()
                                 if (now - last > 256 * 1024 && reported.compareAndSet(last, now)) onProgress(now.toFloat() / total)
@@ -858,6 +879,8 @@ internal object RangedFetch {
                         }
                     }
                 }
+                workers.forEach { it.join() }
+                watch.cancel()
             }
         }
         if (part.length() != total) throw IOException("Download came out the wrong size")

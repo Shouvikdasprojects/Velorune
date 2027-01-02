@@ -130,7 +130,9 @@ object LyricsRepository {
         if (found.recheck) {
             rechecked.add(videoId)
             val again = find(videoId, title, artist, durationMs, videoTimed, fresh = true)
-            val better = rank(again.lyrics) > rank(found.lyrics)
+            val better = rank(again.lyrics) > rank(found.lyrics) ||
+                // Kept because they were the first to come, and timed unlike what the others agree on.
+                (rank(again.lyrics) >= LINE_SYNCED && LyricsQuality.contradicted(found.lyrics, again.lyrics, again.answers, durationMs))
             if (again.settled) {
                 withContext(Dispatchers.IO) { LyricsDisk.markChecked(videoId) }
                 val key = found.key
@@ -165,11 +167,22 @@ object LyricsRepository {
     private suspend fun recheckDue(videoId: String): Boolean =
         videoId !in rechecked && System.currentTimeMillis() - withContext(Dispatchers.IO) { LyricsDisk.checkedAt(videoId) } > RECHECK_MS
 
+    /** Before this (3 January 2027) sources were chosen without comparing their timing: what was kept is checked once. */
+    private const val TIMING_COMPARED_SINCE = 1_798_934_400_000L
+
+    /** Whether the timing of [videoId]'s kept [lyrics] was never held to the other sources'. */
+    private suspend fun timingDue(videoId: String, lyrics: Lyrics): Boolean =
+        lyrics is Lyrics.Synced && videoId !in rechecked && AppSettings.lyrics.value.chosen[videoId] == null &&
+            withContext(Dispatchers.IO) { LyricsDisk.checkedAt(videoId) } < TIMING_COMPARED_SINCE
+
     /**
      * What a search came to; [settled] when asking again can't do better. [recheck] when
-     * it's kept lyrics that may have better since, under [key].
+     * it's kept lyrics that may have better since, under [key]. [answers] are what the sources said.
      */
-    private class Found(val lyrics: Lyrics?, val settled: Boolean, val recheck: Boolean = false, val key: String? = null)
+    private class Found(
+        val lyrics: Lyrics?, val settled: Boolean, val recheck: Boolean = false, val key: String? = null,
+        val answers: List<LyricsQuality.Candidate> = emptyList(),
+    )
 
     /**
      * [fresh] passes over what's kept and keeps nothing itself: the caller compares the
@@ -182,7 +195,7 @@ object LyricsRepository {
         // Songs saved before the fix carry a card's "Song" or "Video" as their artist: looked up
         // under it, the lyrics found were another song's.
         val artist = credited.takeUnless { it.trim().lowercase() in NOT_AN_ARTIST }.orEmpty()
-        withContext(Dispatchers.IO) { readOffline(videoId, durationMs) }?.let { return Found(it, true) }
+        withContext(Dispatchers.IO) { readOffline(videoId, durationMs) }?.let { return Found(it, true, recheck = timingDue(videoId, it)) }
         // A podcast episode has no lyrics anywhere, and its title can match a song's: its words are its transcript.
         if (isYouTubeId(videoId) && Podcasts.isEpisode(videoId)) return transcriptOf(videoId, durationMs)
         val settings = AppSettings.lyrics.value
@@ -200,7 +213,7 @@ object LyricsRepository {
         // Kept lyrics short of the sync wanted are shown, and asked again behind them when due
         // (not a source picked by hand for the song: that's the one wanted, whatever it has).
         suspend fun kept(lyrics: Lyrics, since: Boolean = false) =
-            Found(lyrics, true, recheck = chosen == null && rank(lyrics) < target && (since || recheckDue(videoId)), key = key)
+            Found(lyrics, true, recheck = (chosen == null && rank(lyrics) < target && (since || recheckDue(videoId))) || timingDue(videoId, lyrics), key = key)
         if (!fresh) {
             inMemory()?.let { return kept(it) }
             // Kept from an earlier launch (see [LyricsDisk]): read once per song a launch.
@@ -261,12 +274,24 @@ object LyricsRepository {
             // Good enough to stop at, unless it doesn't fit the track, the answers in
             // hand say it's another song, or its word timing can't be trusted (then a
             // source further down may have words that can).
-            val hand = inHand()
-            val best = LyricsQuality.choose(hand, target)
-            if (best != null && best.order <= i && rank(best.lyrics) >= target && trusted(best, hand)) break
+            fun goodEnough(hand: List<LyricsQuality.Candidate>) = LyricsQuality.choose(hand, target, durationMs)
+                ?.takeIf { it.order <= i && rank(it.lyrics) >= target && trusted(it, hand) && !LyricsQuality.mistimed(it, hand, durationMs) }
+            // Asked again behind what's shown, there's time to hear everyone.
+            if (fresh) continue
+            var best = goodEnough(inHand()) ?: continue
+            // The first answer isn't the last word on the timing: others get a moment to back it up or not.
+            val until = minOf(deadline, System.nanoTime() + SECOND_OPINION_MS * 1_000_000)
+            var fits = true
+            while (!LyricsQuality.confirmed(best, inHand(), durationMs) && System.nanoTime() < until && pending.any { !it.second.isCompleted }) {
+                delay(50)
+                val next = goodEnough(inHand())
+                if (next == null) { fits = false; break }
+                best = next
+            }
+            if (fits) break
         }
         val all = inHand()
-        val best = LyricsQuality.choose(all, target)
+        val best = LyricsQuality.choose(all, target, durationMs)
         fun references(of: LyricsQuality.Candidate) = referencesIn(all, of)
         // Steady early or late timing, as the other sources see it; the
         // per-song offset, once set, is used instead (see [lyricsOffset]).
@@ -283,7 +308,7 @@ object LyricsRepository {
         // another source's that can be, or these same lyrics a line at a time.
         if (best != null && result is Lyrics.Synced && rank(result) == WORD_SYNCED && !trusted(best, all)) {
             val other = all.asSequence()
-                .filter { it !== best && rank(it.lyrics) == WORD_SYNCED && !LyricsQuality.outlier(it, all) }
+                .filter { it !== best && rank(it.lyrics) == WORD_SYNCED && !LyricsQuality.outlier(it, all) && !LyricsQuality.mistimed(it, all, durationMs) }
                 .sortedBy { it.order }
                 .firstOrNull { trusted(it, all) }
             Log.d(TAG, "${result.source} word timing for $videoId not trusted; ${other?.source?.label ?: "showing lines"}")
@@ -293,9 +318,15 @@ object LyricsRepository {
         // version's lyrics can match, timed for another cut), and only ones
         // asking again couldn't better.
         val settled = !failed || rank(result) >= target
-        if (result != null && durationMs > 0 && settled && !fresh) keep(videoId, key, result)
-        return Found(result, settled, key = key)
+        if (result != null && durationMs > 0 && settled && !fresh) {
+            keep(videoId, key, result)
+            if (rank(result) >= target) withContext(Dispatchers.IO) { LyricsDisk.markChecked(videoId) }
+        }
+        return Found(result, settled, key = key, answers = all)
     }
+
+    /** How long an answer nobody has backed up yet waits for the other sources' timing. */
+    private const val SECOND_OPINION_MS = 2_000L
 
     /**
      * What was kept for [videoId] at [seconds] (or a second or two off) under the same

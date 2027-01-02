@@ -725,7 +725,7 @@ class PlayerConnection(private val context: Context) {
             // Smart shuffle makes its own order from the songs to come, whatever order they're in.
             // The order from before shuffle is kept through it, for off to put back.
             ShuffleMode.SMART -> { keepOrderForSmart(controller); smartShuffleOn(controller) }
-            ShuffleMode.OFF -> if (from == ShuffleMode.SMART) { smartShuffleOff(controller); restoreAfterSmart(controller) } else unshuffleUpcoming(controller)
+            ShuffleMode.OFF -> if (from == ShuffleMode.SMART) smartShuffleOff(controller) else unshuffleUpcoming(controller)
         }
         publishShuffle(controller)
         return _shuffleMode.value
@@ -798,23 +798,23 @@ class PlayerConnection(private val context: Context) {
         }
     }
 
-    /** Shuffle, then smart shuffle, then off: the songs to come go back to the order they had before shuffle. */
-    private fun restoreAfterSmart(controller: MediaController) {
-        val order = beforeSmart ?: return
+    /**
+     * Takes out the added songs not played yet; the list's own songs keep their order, or, where
+     * shuffle was on before smart shuffle, go back to the order they had before that. What changes
+     * goes to the player as one tail: a call per song froze the app on a long list.
+     */
+    private fun smartShuffleOff(controller: MediaController) {
+        endSmartShuffle()
+        val order = beforeSmart
         beforeSmart = null
         val from = controller.currentMediaItemIndex + 1
         val items = (from until controller.mediaItemCount).map(controller::getMediaItemAt)
-        val restored = QueueShuffle.putBack(items, order, { it.toSong().smartShuffle }) { it.mediaId }
-        if (restored != items) replaceAfter(controller, from, restored)
-    }
-
-    /** Takes out the added songs not played yet; the list's own songs keep their order. */
-    private fun smartShuffleOff(controller: MediaController) {
-        endSmartShuffle()
-        val from = controller.currentMediaItemIndex + 1
-        val upcoming = (from until controller.mediaItemCount).map { controller.getMediaItemAt(it).toSong() }
-        SmartShuffle.toRemove(upcoming, SmartShuffle.kept()).forEach { controller.removeMediaItem(from + it) }
+        val gone = SmartShuffle.toRemove(items.map { it.toSong() }, SmartShuffle.kept()).toSet()
         controller.shuffleModeEnabled = false
+        val left = items.filterIndexed { i, _ -> i !in gone }
+        val restored = if (order == null) left else QueueShuffle.putBack(left, order, { it.toSong().smartShuffle }) { it.mediaId }
+        val same = items.zip(restored).takeWhile { (now, then) -> now === then }.size
+        if (same < items.size) replaceAfter(controller, from + same, restored.drop(same))
     }
 
     private fun endSmartShuffle() {

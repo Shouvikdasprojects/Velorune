@@ -1,0 +1,8 @@
+- Android: Faster smart shuffle off on long queues (no freeze)
+- Android: Gzip-packed YouTube Music watch responses to cut memory usage during shuffling
+- Android: Detect stalled downloads (60s trickle timeout) and retry with a fresh stream address
+- Android: Choose lyrics whose timing fits the song and recheck earlier cached lyrics once
+- Web player: Keep pause, seek, and sleep timer state while loading; preserve queue order on reload
+- Web player: Better lyrics timing matching and retry after outages
+- Web player: Handle Spotify playlists cut short by connection drops, small windows, scroll position, and library filter fixes
+- Usage API: 2-day usage batching and Cloudflare Worker caching to stay comfortably inside the free tier
