@@ -4,6 +4,7 @@ import fixture from '../../../../core/src/test/resources/config/signed.json';
 const saved = new Map<string, string>();
 const mockFetch = vi.fn();
 beforeEach(() => {
+  vi.stubEnv('VITE_CONFIG_ORIGIN', 'https://addon-opentune.rethinknow.in');
   vi.resetModules(); saved.clear(); mockFetch.mockReset();
   vi.stubGlobal('localStorage', { getItem: (k: string) => saved.get(k) ?? null, setItem: (k: string, v: string) => saved.set(k, v) });
   vi.stubGlobal('fetch', mockFetch);
@@ -25,12 +26,12 @@ it('pins the bootstrap key, retains signed state offline and expires safely with
   vi.mocked(Date.now).mockReturnValue(fixture.now + 8 * 86400000);
   await refreshConfig(true);
   expect(currentConfig().revision).toBe(0);
-  expect(JSON.parse(saved.get('opentune:remote-config')!).key).toBe(fixture.publicKey);
-  expect(JSON.parse(saved.get('opentune:remote-config')!).revision).toBe(1);
+  expect(JSON.parse(saved.get('velorune:remote-config')!).key).toBe(fixture.publicKey);
+  expect(JSON.parse(saved.get('velorune:remote-config')!).revision).toBe(1);
 });
 
 it('starts offline from the validated stored copy and rejects a tampered network document', async () => {
-  saved.set('opentune:remote-config', JSON.stringify({ key: fixture.publicKey, revision: 1, envelope: JSON.stringify(fixture.envelope) }));
+  saved.set('velorune:remote-config', JSON.stringify({ key: fixture.publicKey, revision: 1, envelope: JSON.stringify(fixture.envelope) }));
   mockFetch.mockResolvedValue(Response.json({ ...fixture.envelope, payload: fixture.envelope.payload + 'x' }));
   const { refreshConfig, currentConfig } = await import('./remote');
   await refreshConfig(true);
