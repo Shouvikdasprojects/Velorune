@@ -1,4 +1,4 @@
-# OpenTune Connect Implementation Plan
+# Velorune Connect Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -17,12 +17,12 @@
 
 ## Global Constraints
 
-- **Spec:** `docs/superpowers/specs/2026-11-17-opentune-connect-design.md`.
+- **Spec:** `docs/superpowers/specs/2026-11-17-Velorune-connect-design.md`.
 - **Events:** Nostr kind **21421** (ephemeral), tagged `["t", groupTag]`. The relays are the same `Together.RELAYS` / `RELAYS`.
-- **Key derivation:** `tag = hex(HKDF-SHA256(ikm=secret, salt=empty, info="opentune/connect/tag", L=16))` (32 hex chars). `key = HKDF-SHA256(ikm=secret, salt=empty, info="opentune/connect/key", L=32)`.
+- **Key derivation:** `tag = hex(HKDF-SHA256(ikm=secret, salt=empty, info="Velorune/connect/tag", L=16))` (32 hex chars). `key = HKDF-SHA256(ikm=secret, salt=empty, info="Velorune/connect/key", L=32)`.
 - **Sealing:** AES-GCM, `base64(iv12 || ciphertext+tag16)`, the group tag as associated data. This is the same as the existing `gcmSeal` / `gcmOpen`.
 - **Secret encoding:** 32 bytes, base64url without padding.
-- **Links:** `opentune://connect/#<secret>` and `https://justshivv.github.io/Opentune/player/#/settings/devices?join=<secret>`.
+- **Links:** `velorune://connect/#<secret>` and `https://shouvikdasprojects.github.io/Velorune/player/#/settings/devices?join=<secret>`.
 - **Timings:**
   - `presence` every 30 s; a device is gone after 75 s;
   - `state` every 5 s while playing, and on every change;
@@ -42,7 +42,7 @@
 | `core/.../data/connect/ConnectMessages.kt` | `@Serializable sealed interface ConnectMsg`, `CTrack` |
 | `core/.../data/connect/ConnectSession.kt` | Presence, the active-device tracker, commands with acks, transfers; transport and clock injected |
 | `core/.../data/connect/Connect.kt` | App-wide object: prefs, starting/stopping the session, attaching the player, StateFlows for the UI |
-| `core/.../data/connect/ConnectAccountSync.kt` | Reads and writes the secret in the private "OpenTune Connect" playlist |
+| `core/.../data/connect/ConnectAccountSync.kt` | Reads and writes the secret in the private "Velorune Connect" playlist |
 | `core/.../playback/PlayerConnection.kt` | Adds `volume` StateFlow and `setVolume(Float)` |
 | `app/.../ui/PlayerViewModel.kt` | `Connect.attach`; controls go through `Connect.intercept` before `Together.intercept` |
 | `app/.../ui/connect/DevicesSheet.kt` | The device list sheet |
@@ -57,8 +57,8 @@
 ### Task 1: Kotlin group key, sealing and links
 
 **Files:**
-- Create: `core/src/main/java/com/opentune/data/connect/ConnectGroup.kt`
-- Test: `core/src/test/java/com/opentune/data/connect/ConnectGroupTest.kt`
+- Create: `core/src/main/java/com/Velorune/data/connect/ConnectGroup.kt`
+- Test: `core/src/test/java/com/Velorune/data/connect/ConnectGroupTest.kt`
 - Create: `core/src/test/resources/connect/vectors.json`
 
 **Interfaces:**
@@ -76,11 +76,11 @@
 - [ ] **Step 3: Implement.**
 
 ```kotlin
-package com.opentune.data.connect
+package com.Velorune.data.connect
 
-import com.opentune.data.together.gcmOpen
-import com.opentune.data.together.gcmSeal
-import com.opentune.data.together.toHex
+import com.Velorune.data.together.gcmOpen
+import com.Velorune.data.together.gcmSeal
+import com.Velorune.data.together.toHex
 import java.security.SecureRandom
 import java.util.Base64
 import javax.crypto.Mac
@@ -89,13 +89,13 @@ import javax.crypto.spec.SecretKeySpec
 /** A person's own devices: one secret, held by each of them, names the group on the relays and encrypts what it says. */
 class ConnectGroup(val secret: ByteArray) {
     init { require(secret.size == 32) }
-    val tag: String by lazy { hkdf(secret, "opentune/connect/tag", 16).toHex() }
-    private val key by lazy { SecretKeySpec(hkdf(secret, "opentune/connect/key", 32), "AES") }
+    val tag: String by lazy { hkdf(secret, "Velorune/connect/tag", 16).toHex() }
+    private val key by lazy { SecretKeySpec(hkdf(secret, "Velorune/connect/key", 32), "AES") }
     fun seal(plain: String): String = gcmSeal(key, tag, plain)
     fun open(sealed: String): String? = gcmOpen(key, tag, sealed)
     val encoded: String get() = Base64.getUrlEncoder().withoutPadding().encodeToString(secret)
-    val appLink: String get() = "opentune://connect/#$encoded"
-    val webLink: String get() = "https://justshivv.github.io/Opentune/player/#/settings/devices?join=$encoded"
+    val appLink: String get() = "velorune://connect/#$encoded"
+    val webLink: String get() = "https://shouvikdasprojects.github.io/Velorune/player/#/settings/devices?join=$encoded"
     override fun equals(other: Any?) = other is ConnectGroup && other.secret.contentEquals(secret)
     override fun hashCode() = secret.contentHashCode()
 
@@ -106,8 +106,8 @@ class ConnectGroup(val secret: ByteArray) {
         fun parse(text: String?): ConnectGroup? {
             val value = text?.trim() ?: return null
             val raw = when {
-                value.startsWith("opentune://connect/#") -> value.removePrefix("opentune://connect/#")
-                value.startsWith("https://justshivv.github.io/Opentune/player/") -> value.substringAfter("#/settings/devices?join=", "").substringBefore('&')
+                value.startsWith("velorune://connect/#") -> value.removePrefix("velorune://connect/#")
+                value.startsWith("https://shouvikdasprojects.github.io/Velorune/player/") -> value.substringAfter("#/settings/devices?join=", "").substringBefore('&')
                 "://" in value -> return null
                 else -> value
             }
@@ -140,8 +140,8 @@ class ConnectGroup(val secret: ByteArray) {
 ### Task 2: Kotlin messages
 
 **Files:**
-- Create: `core/src/main/java/com/opentune/data/connect/ConnectMessages.kt`
-- Test: `core/src/test/java/com/opentune/data/connect/ConnectMessagesTest.kt`
+- Create: `core/src/main/java/com/Velorune/data/connect/ConnectMessages.kt`
+- Test: `core/src/test/java/com/Velorune/data/connect/ConnectMessagesTest.kt`
 
 **Interfaces:**
 - Produces:
@@ -165,8 +165,8 @@ class ConnectGroup(val secret: ByteArray) {
 ### Task 3: Kotlin session state machine
 
 **Files:**
-- Create: `core/src/main/java/com/opentune/data/connect/ConnectSession.kt`
-- Test: `core/src/test/java/com/opentune/data/connect/ConnectSessionTest.kt`
+- Create: `core/src/main/java/com/Velorune/data/connect/ConnectSession.kt`
+- Test: `core/src/test/java/com/Velorune/data/connect/ConnectSessionTest.kt`
 
 **Interfaces:**
 - Consumes: `RoomTransport` (internal, `data/together/RoomSession.kt`), `NostrEvent.signed`, `Schnorr`.
@@ -224,11 +224,11 @@ class ConnectGroup(val secret: ByteArray) {
 ### Task 4: Android wiring (Connect object, player, volume)
 
 **Files:**
-- Create: `core/src/main/java/com/opentune/data/connect/Connect.kt`
+- Create: `core/src/main/java/com/Velorune/data/connect/Connect.kt`
 - Modify:
-  - `core/src/main/java/com/opentune/playback/PlayerConnection.kt` (add `volume` + `setVolume`);
-  - `core/src/main/java/com/opentune/data/Core.kt` (`Connect.init(app)` next to `Together.init`);
-  - `app/src/main/java/com/opentune/ui/PlayerViewModel.kt` (attach; route controls).
+  - `core/src/main/java/com/Velorune/playback/PlayerConnection.kt` (add `volume` + `setVolume`);
+  - `core/src/main/java/com/Velorune/data/Core.kt` (`Connect.init(app)` next to `Together.init`);
+  - `app/src/main/java/com/Velorune/ui/PlayerViewModel.kt` (attach; route controls).
 
 **Interfaces:**
 - Produces, on `object Connect`:
@@ -263,16 +263,16 @@ class ConnectGroup(val secret: ByteArray) {
 
 **Files:**
 - Create:
-  - `app/src/main/java/com/opentune/ui/connect/DevicesSheet.kt`;
-  - `app/src/main/java/com/opentune/ui/connect/ConnectSettingsScreen.kt`;
-  - `app/src/main/java/com/opentune/ui/connect/RemoteNowPlaying.kt`.
+  - `app/src/main/java/com/Velorune/ui/connect/DevicesSheet.kt`;
+  - `app/src/main/java/com/Velorune/ui/connect/ConnectSettingsScreen.kt`;
+  - `app/src/main/java/com/Velorune/ui/connect/RemoteNowPlaying.kt`.
 - Modify:
   - the full player's top or action row (find the cast/output button in `app/.../ui/player/PlayerScreen.kt` / `PlayerParts.kt`) to add a devices button;
   - the mini player (`app/.../ui/BottomChrome.kt` or `components/PlayerSheet.kt`, wherever the mini player's artist line is drawn) to show `RemoteNowPlaying` while `Connect.controlling != null`;
   - `SettingsLayout.kt` / `SettingsScreen.kt` to add "Devices" under the account and integrations settings;
-  - the deep link `opentune://connect` in `AndroidManifest.xml` and `Links.kt`, which ask before replacing a different group.
+  - the deep link `velorune://connect` in `AndroidManifest.xml` and `Links.kt`, which ask before replacing a different group.
 
-- [ ] **Step 1: `DevicesSheet`.** "This device" first, then the others (form icon `Icons.Rounded.Smartphone` / `Computer`, name, the active one's track). A tap calls `Connect.transferTo(id)`. The footer reads "Add a device". The empty state reads "Open OpenTune on your computer and add it to see it here".
+- [ ] **Step 1: `DevicesSheet`.** "This device" first, then the others (form icon `Icons.Rounded.Smartphone` / `Computer`, name, the active one's track). A tap calls `Connect.transferTo(id)`. The footer reads "Add a device". The empty state reads "Open Velorune on your computer and add it to see it here".
 - [ ] **Step 2: `ConnectSettingsScreen`.**
   - An on/off switch.
   - A name field.
@@ -281,7 +281,7 @@ class ConnectGroup(val secret: ByteArray) {
   - The device list with last seen.
   - "Disconnect all", with a confirmation dialog.
 - [ ] **Step 3: `RemoteNowPlaying`.** The mini player keeps the cover and title. The artist line becomes "Playing on {name}", and play/pause and next act through `Connect.intercept`. The full player gets a bar "Controlling {name}" above the controls. Position is the remote `pos + (now - at)` while playing.
-- [ ] **Step 4:** Compile, install OpenTune Dev and check the sheet and the settings by hand. **Commit** "Connect: devices sheet, settings and remote now playing".
+- [ ] **Step 4:** Compile, install Velorune Dev and check the sheet and the settings by hand. **Commit** "Connect: devices sheet, settings and remote now playing".
 
 ### Task 6: Web port (protocol, store, player hooks, UI)
 
@@ -306,21 +306,21 @@ class ConnectGroup(val secret: ByteArray) {
   - `group.ts`: WebCrypto `HKDF` with `deriveBits`, `salt: new Uint8Array()`;
   - `messages.ts`: types plus `encode`/`decode`, with the same field names as Kotlin;
   - `session.ts`: a port of Task 3;
-  - `connect.ts`: a zustand store `useConnect` with `view`, `controlling`, `notice`, `enabled` and `name`. It keeps `localStorage` `opentune:connect` (secret, id, name, enabled, accountSync). Its `webPlayer` adapter is built the way `together/room.ts` builds one.
+  - `connect.ts`: a zustand store `useConnect` with `view`, `controlling`, `notice`, `enabled` and `name`. It keeps `localStorage` `Velorune:connect` (secret, id, name, enabled, accountSync). Its `webPlayer` adapter is built the way `together/room.ts` builds one.
 - [ ] **Step 3: UI.** The devices sheet and the settings page mirror Task 5. QR uses the same QR library the web Together invite uses. Check with `grep -rn qrcode web/app/src`.
-- [ ] **Step 4: Run** `pnpm test`, `pnpm typecheck` and `pnpm --filter @opentune/app build` in `web/`. **Commit** "Connect: the web player".
+- [ ] **Step 4: Run** `pnpm test`, `pnpm typecheck` and `pnpm --filter @Velorune/app build` in `web/`. **Commit** "Connect: the web player".
 
 ### Task 7: Group secret through the YouTube account
 
 **Files:**
 - Create:
-  - `core/src/main/java/com/opentune/data/connect/ConnectAccountSync.kt`;
+  - `core/src/main/java/com/Velorune/data/connect/ConnectAccountSync.kt`;
   - `web/app/src/connect/accountSync.ts`.
 - Test: `ConnectAccountSyncTest.kt`, parsing the description and choosing the playlist from a fixture library response.
 
 **Interfaces:**
-- `suspend fun read(): ConnectGroup?`: look through the signed-in library playlists (`FEmusic_liked_playlists`) for a title equal to "OpenTune Connect", browse it, and parse its description for `opentune-connect:v1:<43 chars>`.
-- `suspend fun write(group)`: create the playlist if missing with `playlist/create` `{title:"OpenTune Connect", description, privacyStatus:"PRIVATE"}`. Otherwise use `browse/edit_playlist` with `ACTION_SET_PLAYLIST_DESCRIPTION`.
+- `suspend fun read(): ConnectGroup?`: look through the signed-in library playlists (`FEmusic_liked_playlists`) for a title equal to "Velorune Connect", browse it, and parse its description for `Velorune-connect:v1:<43 chars>`.
+- `suspend fun write(group)`: create the playlist if missing with `playlist/create` `{title:"Velorune Connect", description, privacyStatus:"PRIVATE"}`. Otherwise use `browse/edit_playlist` with `ACTION_SET_PLAYLIST_DESCRIPTION`.
 - **On start** with `account_sync` on and signed in: `read()`. A secret that differs replaces the local one. With none there, `write(current)`.
 - **On the web**, calls go through `getSignedInnertube()`, as the library pages do.
 
@@ -332,8 +332,8 @@ class ConnectGroup(val secret: ByteArray) {
 ### Task 8: Translations, build, end-to-end
 
 - [ ] Extract the new strings with `scripts/i18n/extract.py missing de` (find the Connect ones). Translate them into the 26 languages. Merge with the UTF-8, LF and sorted rules used before. Translate the web strings the way the web's i18n does (check `web/app/src/i18n`).
-- [ ] Run `:core:testDebugUnitTest` and `:app:compileDebugKotlin`, then build and install **OpenTune Dev** (`com.opentune.devtest`) on the phone.
-- [ ] Run the web (`pnpm --filter @opentune/app dev`) in the browser pane, with the extension optional for non-YouTube checks.
+- [ ] Run `:core:testDebugUnitTest` and `:app:compileDebugKotlin`, then build and install **Velorune Dev** (`com.Velorune.devtest`) on the phone.
+- [ ] Run the web (`pnpm --filter @Velorune/app dev`) in the browser pane, with the extension optional for non-YouTube checks.
 - [ ] Manual checklist from the spec:
   - pair by QR;
   - see the web's song on the phone;

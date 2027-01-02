@@ -30,10 +30,10 @@ In **GitHub → Settings → Pages**, set **Source** to **GitHub Actions**.
 keytool -genkeypair -v -keystore velorune-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias velorune
 ```
 Then add these **Repository Secrets** in `Settings → Secrets and variables → Actions`:
-- `OPENTUNE_KEYSTORE_BASE64` *(base64 of `velorune-release.jks` — or we'll rename secret names in workflows next)*
-- `OPENTUNE_KEYSTORE_PASSWORD`
-- `OPENTUNE_KEY_ALIAS` (`velorune`)
-- `OPENTUNE_KEY_PASSWORD`
+- `Velorune_KEYSTORE_BASE64` *(base64 of `velorune-release.jks` — or we'll rename secret names in workflows next)*
+- `Velorune_KEYSTORE_PASSWORD`
+- `Velorune_KEY_ALIAS` (`velorune`)
+- `Velorune_KEY_PASSWORD`
 
 ### Desktop Update Signing Key
 Run `bash scripts/release/new-desktop-update-key.sh` so updates are signed with Velorune's own key instead of the old one.
