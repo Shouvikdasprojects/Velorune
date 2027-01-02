@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
         com.velorune.data.AppInUse.started.value = true
         super.onCreate(savedInstanceState)
         voice.value = spokenQuery(intent)
-        // Paired phones find this TV and control it for as long as OpenTune is open here.
+        // Paired phones find this TV and control it for as long as Velorune is open here.
         remote = TvRemote(this, PairedPhones(PrefsStorage(this, "remote_phones")))
         remote.start()
         // Keys and text a phone sends through Connect, when it isn't on this TV's Wi-Fi.

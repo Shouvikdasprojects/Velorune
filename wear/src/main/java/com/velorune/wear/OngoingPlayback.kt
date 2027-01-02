@@ -17,7 +17,7 @@ import com.google.common.collect.ImmutableList
 
 /**
  * The playback notification as an ongoing activity: while music plays, the
- * watch face and the recent apps show OpenTune's icon, which opens the player.
+ * watch face and the recent apps show Velorune's icon, which opens the player.
  */
 @UnstableApi
 class OngoingPlayback(private val context: Context) : MediaNotification.Provider {

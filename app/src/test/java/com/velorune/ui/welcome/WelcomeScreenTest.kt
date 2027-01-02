@@ -155,10 +155,7 @@ class WelcomeScreenTest {
         back()
         showing("Sign in to YouTube Music")
         tap("Not now")
-        assertEquals(0, done)
-        assertEquals(WelcomeState.DUE, AppSettings.ui.value.welcome)
-        tap("Start listening")
-        // Finishing marks the welcome seen, for good.
+        // Finishing marks the welcome seen, for good (no Discord/community step).
         assertEquals(1, done)
         assertEquals(WelcomeState.SEEN, AppSettings.ui.value.welcome)
     }
@@ -169,33 +166,7 @@ class WelcomeScreenTest {
         tap("Skip")
         tap("Continue")
         tap("Not now")
-        tap("Skip")
         assertEquals(1, done)
         assertEquals(WelcomeState.SEEN, AppSettings.ui.value.welcome)
-    }
-
-    @Test fun communityLinksOpenTheConfiguredPages() {
-        show()
-        tap("Skip")
-        tap("Skip")
-        tap("Continue")
-        tap("Not now")
-        showing("Made together")
-        val shadow = shadowOf(compose.activity)
-        while (shadow.nextStartedActivity != null) Unit
-
-        tap("Star Velorune on GitHub")
-        val github = shadow.nextStartedActivity
-        assertEquals(Intent.ACTION_VIEW, github.action)
-        assertEquals(Support.REPO, github.dataString)
-        assertTrue(github.hasCategory(Intent.CATEGORY_BROWSABLE))
-
-        tap("Join the Discord")
-        val discord = shadow.nextStartedActivity
-        assertEquals(Intent.ACTION_VIEW, discord.action)
-        assertEquals(Support.DISCORD, discord.dataString)
-        // Opening a link is all it does: the welcome stays until it's done.
-        assertEquals(0, done)
-        showing("Made together")
     }
 }
