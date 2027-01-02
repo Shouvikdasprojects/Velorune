@@ -77,17 +77,20 @@ object Usage {
     private fun sendPending(p: SharedPreferences, now: Long) {
             if (!enabled) return
             val id = p.getString("installation", null) ?: return
-            val pending = p.getStringSet("pending", emptySet()).orEmpty().toMutableSet()
+            val waiting = p.getStringSet("pending", emptySet()).orEmpty()
+            // One day too old for the server would have it turn down the whole report, every time.
+            val pending = waiting.filterNot { expired(it, now) }.toMutableSet()
+            if (pending.size < waiting.size) p.edit().putStringSet("pending", pending).commit()
             if (pending.isEmpty()) return
             // The totals are cumulative and kept on the phone until they're taken, so they go
-            // out at most every few hours (including across midnight), not after every song:
-            // one report per play was most of the Worker's daily allowance.
+            // out once every [EVERY_DAYS] days, not after every song: one report per play was most
+            // of the Worker's daily allowance.
             val monotonic = System.nanoTime() / 1_000_000
             val lastReport = p.getLong("last-report", 0L)
             val today = istDay(now)
             if (!due(lastReport, now, pending, today)) return
             // Until the installation has been counted once, a failed try is repeated
-            // within minutes; after that, a failed daily report waits a few hours.
+            // within minutes; after that, a failed report waits a few hours.
             val retry = retryAfter(lastReport)
             if (lastAttempt != 0L && monotonic - lastAttempt < retry) return
             val attempted = p.getLong("last-attempt", 0L)
@@ -97,9 +100,7 @@ object Usage {
             try {
                 val base = endpoint(monotonic) ?: return
                 if (!enabled) return
-                // Days that are over, each sent once. The very first report also takes today's
-                // count so far, so a new installation shows up; the day's full count follows.
-                val batch = pending.filter { lastReport <= 0L || finished(it, today) }.sorted().take(64)
+                val batch = batch(pending, lastReport, today)
                 if (batch.isEmpty()) return
                 val payload = buildJsonObject {
                     put("installationId", id)
@@ -127,6 +128,9 @@ object Usage {
             catch (_: Exception) { /* Retain the exact totals for the next foreground/play retry. */ }
     }
 
+    /** A report goes out at most once in this many India days. */
+    internal const val EVERY_DAYS = 2
+
     /** The least time between two tries, after one that failed. */
     internal const val RETRY_MS = 4 * 60 * 60_000L
     /** The same, for an installation not yet counted: it should show on the dashboard straight away. */
@@ -138,16 +142,33 @@ object Usage {
     /** Whether a pending day ([entry] is "yyyyMMdd|version|zone") is over by [today] (India time). */
     internal fun finished(entry: String, today: String): Boolean = entry.substringBefore('|') < today
 
+    /** Whether a queued day is older than the server's 30-day window (and would make it reject the whole report). */
+    internal fun expired(entry: String, now: Long): Boolean {
+        val oldest = if (entry.endsWith("|IST")) istDay(now - 30L * 86400000) else day(now - 30L * 86400000)
+        return entry.substringBefore('|') < oldest
+    }
+
+    /** Days that go in one report: every queued day that's over (plus today on the very first report), never ahead. */
+    internal fun batch(pending: Set<String>, lastReport: Long, today: String): List<String> =
+        pending.filter { entry ->
+            val d = entry.substringBefore('|')
+            d <= today && (lastReport <= 0L || d < today)
+        }.sorted().take(64)
+
     /**
      * Whether to send now: never sent (a new installation is counted at once), or a day that's
-     * over is waiting and nothing has gone out yet today. So at most one report a day.
+     * over is waiting and nothing has gone out for [EVERY_DAYS] India days.
      */
     internal fun due(lastReport: Long, now: Long, pending: Set<String>, today: String): Boolean {
         if (pending.isEmpty()) return false
         if (lastReport <= 0L) return true
-        val sentToday = lastReport <= now && istDay(lastReport) >= today
-        return !sentToday && pending.any { finished(it, today) }
+        if (lastReport > now) return pending.any { finished(it, today) }
+        val sentDaysAgo = dayNumber(today) - dayNumber(istDay(lastReport))
+        return sentDaysAgo >= EVERY_DAYS && pending.any { finished(it, today) }
     }
+
+    private fun dayNumber(yyyyMMdd: String): Long =
+        java.time.LocalDate.of(yyyyMMdd.substring(0, 4).toInt(), yyyyMMdd.substring(4, 6).toInt(), yyyyMMdd.substring(6, 8).toInt()).toEpochDay()
 
     internal fun persistDaily(p: SharedPreferences, now: Long, version: String, play: Boolean): Pair<String, MutableSet<String>>? {
             val id = p.getString("installation", null) ?: UUID.randomUUID().toString().also {
@@ -157,16 +178,13 @@ object Usage {
             val total = (p.getInt("total:$key", 0) + if (play) 1 else 0).coerceAtMost(10000)
             val pending = p.getStringSet("pending", emptySet()).orEmpty().toMutableSet()
             pending.add(key)
-            val oldestUtc = day(now - 30L * 86400000)
-            val oldestIst = istDay(now - 30L * 86400000)
-            fun expired(entry: String) = entry.substringBefore('|') < if (entry.endsWith("|IST")) oldestIst else oldestUtc
-            pending.removeAll(::expired)
+            pending.removeAll { expired(it, now) }
             val editor = p.edit().putInt("total:$key", total).putStringSet("pending", pending)
             if (p.getString("current-version", null) != version) {
                 editor.putString("current-version", version)
                     .putLong("version-revision", p.getLong("version-revision", 0L) + 1)
             }
-            p.all.keys.filter { it.startsWith("total:") && expired(it.removePrefix("total:")) }.forEach(editor::remove)
+            p.all.keys.filter { it.startsWith("total:") && expired(it.removePrefix("total:"), now) }.forEach(editor::remove)
             if (!editor.commit()) return null
         return id to pending
     }
