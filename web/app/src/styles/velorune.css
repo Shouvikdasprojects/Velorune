@@ -1,9 +1,9 @@
-/* OpenTune's shared visual language: warm tonal surfaces, artwork accents,
+/* Velorune's shared visual language: deep obsidian Liquid Glass surfaces, violet-blue accents,
    generous rounded artwork, solid full-player controls and a glass mini-player. */
 @layer base {
   :root {
-    --ot-seed: #e53935;
-    --ot-accent-choice: #e53935;
+    --ot-seed: #7c5cff;
+    --ot-accent-choice: #7c5cff;
     --radius-artwork-small: 12px;
     --radius-artwork-medium: 20px;
     --radius-artwork-large: 28px;
@@ -14,7 +14,7 @@
     --body-reduced: 400 15px / 22px var(--font-family);
     --player-pill-height: 68px;
     /* The full player and audio details stand on dark in either mode: a pale key color, as dark mode's. */
-    --ot-key-on-dark: color-mix(in srgb, var(--ot-seed) 32%, #ffe0d5);
+    --ot-key-on-dark: color-mix(in srgb, var(--ot-seed) 45%, #e2ecff);
   }
   :root[data-appearance='light'] {
     color-scheme: light;
@@ -25,8 +25,8 @@
     --systemTertiary: #776764;
     --systemQuaternary: #38241d24;
     --systemQuinary: #38241d0b;
-    --keyColor: color-mix(in srgb, var(--ot-seed) 65%, #44211b);
-    --keyColor-rgb: 120, 57, 50;
+    --keyColor: color-mix(in srgb, var(--ot-seed) 78%, #1d1542);
+    --keyColor-rgb: 99, 76, 200;
     --glassMaterialBackground: #fffaf6bf;
     --glassMaterialShadowColor: #44211b20;
     --glassMaterialInnerStroke: #fff;
@@ -65,15 +65,15 @@
   }
   :root[data-appearance='dark'] {
     color-scheme: dark;
-    --pageBG: color-mix(in srgb, var(--ot-seed) 4%, #11100f);
-    --pageBG-rgb: 17, 16, 15;
-    --systemPrimary: #f6ede9;
-    --systemSecondary: #c9bdb7;
-    --systemTertiary: #a99891;
+    --pageBG: color-mix(in srgb, var(--ot-seed) 4%, #090c14);
+    --pageBG-rgb: 9, 12, 20;
+    --systemPrimary: #f2f4ff;
+    --systemSecondary: #b8c0da;
+    --systemTertiary: #8b95b3;
     --systemQuaternary: #ffffff24;
     --systemQuinary: #ffffff0d;
-    --keyColor: color-mix(in srgb, var(--ot-seed) 32%, #ffe0d5);
-    --keyColor-rgb: 255, 183, 165;
+    --keyColor: color-mix(in srgb, var(--ot-seed) 45%, #e2ecff);
+    --keyColor-rgb: 167, 139, 250;
     --glassMaterialBackground: #272322ae;
     --glassMaterialShadowColor: #00000060;
     --glassMaterialInnerStroke: #fff;

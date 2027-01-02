@@ -28,6 +28,6 @@ export const LIKED_MUSIC_PLAYLIST = 'LM';
  * It keeps the name from before the rename to Velorune, because released phone apps look for it by
  * this exact name; a phone app built after the rename makes "Velorune Connect", which counts too.
  */
-export const CONNECT_PLAYLIST_TITLE = 'OpenTune Connect';
+export const CONNECT_PLAYLIST_TITLE = 'Velorune Connect';
 export const CONNECT_PLAYLIST_TITLES: readonly string[] = [CONNECT_PLAYLIST_TITLE, 'Velorune Connect'];
 export const isConnectPlaylistTitle = (title: string) => CONNECT_PLAYLIST_TITLES.includes(title);
