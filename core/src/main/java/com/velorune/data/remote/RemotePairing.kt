@@ -201,11 +201,11 @@ enum class ScannedCode {
         fun of(text: String): ScannedCode {
             val t = text.trim()
             return when {
-                t.startsWith("opentune://pair/web", ignoreCase = true) -> WEB_SIGN_IN
-                t.startsWith("opentune://pair", ignoreCase = true) -> SIGN_IN
-                t.startsWith("https://shouvikdasprojects.github.io/Velorune/pair/", ignoreCase = true) || t.startsWith("https://justshivv.github.io/Opentune/pair/", ignoreCase = true) -> SIGN_IN
-                t.startsWith("opentune://remote", ignoreCase = true) -> REMOTE
-                t.startsWith("opentune://", ignoreCase = true) -> OTHER_NEPTUNE
+                t.startsWith("velorune://pair/web", ignoreCase = true) || t.startsWith("opentune://pair/web", ignoreCase = true) -> WEB_SIGN_IN
+                t.startsWith("velorune://pair", ignoreCase = true) || t.startsWith("opentune://pair", ignoreCase = true) -> SIGN_IN
+                t.startsWith("https://shouvikdasprojects.github.io/Velorune/pair/", ignoreCase = true) -> SIGN_IN
+                t.startsWith("velorune://remote", ignoreCase = true) || t.startsWith("opentune://remote", ignoreCase = true) -> REMOTE
+                t.startsWith("velorune://", ignoreCase = true) || t.startsWith("opentune://", ignoreCase = true) -> OTHER_NEPTUNE
                 else -> NOT_NEPTUNE
             }
         }

@@ -261,7 +261,7 @@ fun WelcomeScreen(
             }
             WelcomeStep.ARTISTS -> { follow(); step = WelcomeStep.LOOK }
             WelcomeStep.LOOK -> step = WelcomeStep.SIGN_IN
-            WelcomeStep.SIGN_IN -> if (AccountStore.signedIn.value) step = WelcomeStep.COMMUNITY else signingIn = true
+            WelcomeStep.SIGN_IN -> if (AccountStore.signedIn.value) finish() else signingIn = true
             WelcomeStep.COMMUNITY -> finish()
         }
     }
@@ -271,7 +271,7 @@ fun WelcomeScreen(
             WelcomeStep.LANGUAGE -> next()
             WelcomeStep.ARTISTS -> step = WelcomeStep.LOOK
             WelcomeStep.LOOK -> step = WelcomeStep.SIGN_IN
-            WelcomeStep.SIGN_IN -> step = WelcomeStep.COMMUNITY
+            WelcomeStep.SIGN_IN -> finish()
             WelcomeStep.COMMUNITY -> finish()
         }
     }
@@ -318,7 +318,7 @@ fun WelcomeScreen(
                             step = step,
                             picks = picks,
                             onContinue = ::next,
-                            onNotNow = { step = WelcomeStep.COMMUNITY },
+                            onNotNow = { finish() },
                         )
                     }
                 },
@@ -376,7 +376,7 @@ fun WelcomeScreen(
                     // The app's own sign-in page. Its back arrow lands here too; a session moves on.
                     LoginScreen(onDone = {
                         signingIn = false
-                        if (AccountStore.signedIn.value) step = WelcomeStep.COMMUNITY
+                        if (AccountStore.signedIn.value) finish()
                     })
                 }
             }
@@ -464,7 +464,7 @@ private fun BoxScope.WelcomeBottomBar(step: WelcomeStep, picks: List<ExploreFeed
                 else -> com.velorune.i18n.Tr.f("Done · {0} artists", picked)
             }
             WelcomeStep.LOOK -> "Continue"
-            WelcomeStep.SIGN_IN -> if (signedIn) "Continue" else "Sign in to YouTube Music"
+            WelcomeStep.SIGN_IN -> if (signedIn) "Start listening" else "Sign in to YouTube Music"
             WelcomeStep.COMMUNITY -> "Start listening"
         }
         Button(

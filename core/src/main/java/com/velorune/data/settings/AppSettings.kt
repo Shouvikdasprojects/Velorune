@@ -1188,6 +1188,7 @@ data class SettingsState(
 
 /** Accent choices offered when Material You is off. */
 val SEED_COLORS = listOf(
+    0xFF7C5CFF.toInt(), // Velorune violet-blue (default)
     0xFFE53935.toInt(), // red
     0xFFFF6F00.toInt(), // amber
     0xFFFDD835.toInt(), // yellow

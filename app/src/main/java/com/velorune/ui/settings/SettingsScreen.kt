@@ -2404,7 +2404,6 @@ private fun settingsSections(
                         icon = ImageVector.vectorResource(AppIcons.Info),
                     )
                 },
-                Entry("Velorune community", "github discord community addons developer") { CommunityBanner() },
                 Entry("Contributors", "contributors github community helpers developers") {
                     NavRow("Contributors", { contributorsOpen = true }, summary = "The people who pitch in with fixes and improvements", icon = ImageVector.vectorResource(AppIcons.People))
                 },
@@ -2421,7 +2420,7 @@ private fun settingsSections(
                 Entry("Open-source notices", "third party licenses credits attribution gpl") {
                     NavRow("Open-source notices", {
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, links.repo("blob/main/THIRD_PARTY_NOTICES.md").toUri())) }
-                    }, summary = "Based on OpenTune / NepTune & open-source libraries (GPL v3)", icon = ImageVector.vectorResource(AppIcons.Info))
+                    }, summary = "Open-source libraries & licenses (GPL v3)", icon = ImageVector.vectorResource(AppIcons.Info))
                 },
             ) + followEntries(links, context) + listOf(
                 Entry("Shouvikdasprojects", "github developer maintainer shouvikdasprojects") {

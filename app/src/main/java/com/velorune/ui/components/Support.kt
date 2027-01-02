@@ -87,9 +87,9 @@ object Support {
         p.edit { putLong("lastDay", day); putInt("days", p.getInt("days", 0) + 1) }
     }
 
-    /** The invitation that's due now, if any; the star first when both are. */
+    /** Disabled: Velorune never shows Discord/donation prompts when no Discord server is configured. */
     fun due(context: Context, now: Long = System.currentTimeMillis()): Invite? {
-        if (!com.velorune.data.config.RemoteConfig.current.communityPrompts) return null
+        if (DISCORD.isBlank() || !com.velorune.data.config.RemoteConfig.current.communityPrompts) return null
         val p = prefs(context)
         val other = Invite.entries.maxOf { p.getLong(it.askedKey, 0) }
         return Invite.entries.firstOrNull { invite ->

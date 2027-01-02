@@ -127,13 +127,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="shouvikdasprojects.github.io" android:pathPrefix="/Velorune/pair/" />
             </intent-filter>
-            <!-- A watch's pairing code: opentune://watch/#<one-use key>. -->
+            <!-- A watch's pairing code: velorune://watch/#<one-use key>. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="velorune" android:host="watch" />
-                <!-- A TV's pairing code: opentune://tv/…#<one-use key>. -->
+                <!-- A TV's pairing code: velorune://tv/…#<one-use key>. -->
                 <data android:scheme="velorune" android:host="tv" />
             </intent-filter>
             <!-- A TV's code for pairing this phone as its remote, scanned with the camera app. -->
@@ -143,14 +143,14 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="velorune" android:host="remote" />
             </intent-filter>
-            <!-- Adding this phone to the person's devices: opentune://connect/#<secret>. -->
+            <!-- Adding this phone to the person's devices: velorune://connect/#<secret>. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="velorune" android:host="connect" />
             </intent-filter>
-            <!-- Invites to a Listen together room: opentune://together/<code>. -->
+            <!-- Invites to a Listen together room: velorune://together/<code>. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

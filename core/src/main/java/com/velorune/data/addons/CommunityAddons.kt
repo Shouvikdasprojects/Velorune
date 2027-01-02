@@ -14,7 +14,7 @@ import org.json.JSONObject
 object CommunityAddons {
     private const val CONFIG = "https://shouvikdasprojects.github.io/Velorune/usage-config.json"
     /** The owner's Cloudflare Worker usage/catalog API. */
-    private val CATALOG_HOSTS = setOf("velorune-usage.velorunefunction.workers.dev", "addon-opentune.rethinknow.in")
+    private val CATALOG_HOSTS = setOf("velorune-usage.velorunefunction.workers.dev")
     private val mutex = Mutex()
     private var lastCheck = 0L
     private const val EVERY_MS = 10 * 60_000L

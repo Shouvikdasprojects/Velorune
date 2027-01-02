@@ -1,0 +1,4 @@
+- New Velorune "V" Liquid Glass launcher icon, splash mark, and pull-to-refresh animation across Android, TV, and Wear
+- New default Velorune violet-blue (#7c5cff) accent color matching the Web Player
+- Removed leftover Discord/donation popups and streamlined onboarding (Language -> Artists -> Look -> Sign in -> Ready)
+- Disabled old external RemoteConfig endpoint and cleaned remaining foreign URLs and Urdu translations

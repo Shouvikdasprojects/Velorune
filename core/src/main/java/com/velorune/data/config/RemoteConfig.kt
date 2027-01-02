@@ -28,7 +28,7 @@ data class AppConfig(
     val sources: List<RemoteSource>? = null,
     val github: String = "https://github.com/Shouvikdasprojects/Velorune", val discord: String = "",
     val web: String = "https://shouvikdasprojects.github.io/Velorune/player/", val tv: String = "https://shouvikdasprojects.github.io/Velorune/",
-    val timeoutMs: Long = 8000, val retries: Int = 2, val communityPrompts: Boolean = true,
+    val timeoutMs: Long = 8000, val retries: Int = 2, val communityPrompts: Boolean = false,
     /** The optional links the dashboard set (website, privacy, donate and social accounts), by key; unset ones are absent. */
     val extra: Map<String, String> = emptyMap(),
 ) {
@@ -130,7 +130,7 @@ object RemoteConfigProtocol {
 
 /** Configuration is data, never executable code. Device verification has its own fixed trust policy. */
 object RemoteConfig {
-    const val ORIGIN = "https://addon-opentune.rethinknow.in"
+    const val ORIGIN = ""
 
     /**
      * The dashboard's signing keys this build trusts outright (SPKI, base64). A phone that pinned
@@ -177,6 +177,7 @@ object RemoteConfig {
     }
 
     suspend fun refresh(force: Boolean = false): Boolean = mutex.withLock {
+        if (ORIGIN.isBlank()) return@withLock false
         val p = prefs ?: return@withLock false
         if (mutable.value.expiresAt <= System.currentTimeMillis()) mutable.value = AppConfig()
         val now = android.os.SystemClock.elapsedRealtime()
